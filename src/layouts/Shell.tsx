@@ -36,6 +36,7 @@ import { download } from "../utilities/actions";
 import { useTheme } from "../hooks/useTheme";
 import { useSlide, slides } from "../hooks/useSlide";
 import { useReveals } from "../hooks/useReveals";
+import { getPageMeta } from "../data/seo";
 export default function Shell() {
   useReveals();
   const slide = useSlide();
@@ -89,35 +90,36 @@ export default function Shell() {
   }, []);
   useEffect(() => {
     setMenu(false);
-    const label = current?.label || "Page not found";
-    document.title =
-      (label === "Home" ? "Software & AI Developer" : label) + " | Prajin M";
-    const desc =
-      projects.find((p) => p.title === label)?.solution ||
-      (
-        {
-          Home: "Software & AI Developer. I build scalable software, intelligent AI-powered applications, and reliable backend systems that transform ideas into real-world solutions.",
-          About: "From MERN projects to enterprise CRM development",
-          Experience: "Software internships at Zenvlo CRM and BlueKode Academy",
-          Projects: "SaaS applications and AI developer tools",
-          Skills: "Technologies and their uses across my work",
-          Lab: "Interactive terminal, architecture and REST playground",
-          Education:
-            "Computer science at Government College of Technology, Coimbatore",
-          Resume: "Preview and download my software developer résumé",
-          Contact: "Discuss software development opportunities",
-        } as Record<string, string>
-      )[label] ||
-      label + " • Software development";
+    const meta = getPageMeta(pathname);
+    document.title = meta.title;
     document
-      .querySelectorAll(
-        'meta[name=description],meta[property="og:description"]',
-      )
-      .forEach((m) => m.setAttribute("content", desc + " — Prajin M"));
+      .querySelector('meta[name="description"]')
+      ?.setAttribute("content", meta.description);
+    document
+      .querySelector('meta[name="robots"]')
+      ?.setAttribute("content", meta.robots ?? "index, follow");
+    document
+      .querySelector('link[rel="canonical"]')
+      ?.setAttribute("href", meta.canonical);
     document
       .querySelector('meta[property="og:title"]')
-      ?.setAttribute("content", document.title);
-  }, [pathname, current?.label]);
+      ?.setAttribute("content", meta.title);
+    document
+      .querySelector('meta[property="og:description"]')
+      ?.setAttribute("content", meta.description);
+    document
+      .querySelector('meta[property="og:url"]')
+      ?.setAttribute("content", meta.canonical);
+    document
+      .querySelector('meta[name="twitter:title"]')
+      ?.setAttribute("content", meta.title);
+    document
+      .querySelector('meta[name="twitter:description"]')
+      ?.setAttribute("content", meta.description);
+    document
+      .querySelector('meta[name="twitter:url"]')
+      ?.setAttribute("content", meta.canonical);
+  }, [pathname]);
   return (
     <Commands.Provider value={{ actions, open: () => setShow(true) }}>
       <ScrollRestoration />
