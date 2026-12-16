@@ -1,0 +1,12 @@
+node_modules/
+dist/
+portable/
+hero.png
+mobile.png
+.env.*
+.env
+.vercel/
+light.png
+gallery-new.png
+!.env.example
+evidence/

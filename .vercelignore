@@ -1,0 +1,10 @@
+node_modules
+dist
+portable
+.git
+.env*
+*.log
+hero.png
+mobile.png
+light.png
+evidence/

@@ -1,0 +1,220 @@
+.assistant {
+  position: fixed;
+  bottom: 20px;
+  right: 22px;
+  z-index: 40;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.askLaunch,
+.chatTop,
+.chatPanel form,
+.chatPanel button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.askLaunch {
+  background: var(--accent);
+  color: var(--bg);
+  padding: 13px 18px;
+  font-weight: 650;
+  border-radius: 30px;
+  box-shadow: 0 6px 28px #0003;
+}
+.askLaunch:hover {
+  color: var(--bg);
+  translate: 0 -2px;
+}
+.askLaunch svg {
+  width: 20px;
+  height: 20px;
+}
+.chatPanel {
+  position: absolute;
+  bottom: 60px;
+  right: 0;
+  width: min(406px, 94vw);
+  height: min(640px, calc(100dvh - 104px));
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 22px 80px #0005;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transform-origin: bottom right;
+}
+.chatTop {
+  padding: 13px 14px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  color: var(--accent);
+  flex: none;
+}
+.chatTop strong {
+  color: var(--fg);
+  margin-right: auto;
+  font-size: 15px;
+}
+.chatTop button,
+.chatPanel form button {
+  justify-content: center;
+  width: 32px;
+  height: 34px;
+  border-radius: 7px;
+  color: var(--sub);
+}
+.chatTop button:hover {
+  color: var(--accent);
+  background: var(--wash);
+}
+.chatTop button svg {
+  width: 17px;
+}
+.chatLog {
+  overflow: auto;
+  overscroll-behavior: contain;
+  flex: 1;
+  padding: 16px;
+  overflow-wrap: anywhere;
+}
+.chatLog p {
+  margin: 0 0 12px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.suggestions {
+  display: grid;
+  gap: 7px;
+}
+.suggestions button {
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 10px;
+  text-align: left;
+  font-size: 13px;
+}
+.suggestions button:hover {
+  border-color: var(--accent);
+}
+.bubble {
+  width: fit-content;
+  max-width: 96%;
+  border-radius: 13px 13px 13px 2px;
+  padding: 12px 14px;
+  margin: 12px 0;
+  background: var(--surface);
+  animation: appear 0.23s ease-out;
+}
+.bubble p:last-child {
+  margin: 0;
+}
+.bubble ul,
+.bubble ol {
+  list-style: disc;
+  padding-left: 18px;
+}
+.bubble h2,
+.bubble h3 {
+  font-size: 16px;
+}
+.visitor {
+  margin-left: auto;
+  background: var(--wash);
+  border-radius: 13px 13px 2px;
+}
+.notice,
+.thinking,
+.bubble a {
+  font-size: 13px;
+  color: var(--accent);
+}
+.notice {
+  margin-bottom: 7px;
+  font-weight: 570;
+}
+.thinking {
+  animation: breathe 1s ease-out infinite alternate;
+}
+.bubble a {
+  text-decoration: underline;
+}
+.chatPanel form {
+  margin: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 6px 7px 6px 12px;
+}
+.chatPanel form:focus-within {
+  border-color: var(--accent);
+}
+.chatPanel input {
+  outline: none;
+  flex: 1;
+  min-width: 0;
+  font-size: 16px;
+}
+.chatPanel form button {
+  background: var(--accent);
+  color: var(--bg);
+}
+.chatPanel form button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.privacy {
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--sub);
+  padding: 9px 16px 13px;
+}
+footer {
+  padding-bottom: 90px;
+}
+@media (max-width: 850px) {
+  .assistant {
+    bottom: 12px;
+    right: 12px;
+  }
+  .askLaunch span {
+    display: none;
+  }
+  .askLaunch {
+    padding: 14px;
+  }
+}
+@media (max-width: 600px), (max-height: 510px) {
+  .chatPanel {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100dvh;
+    border: 0;
+    border-radius: 0;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .chatTop {
+    gap: 5px;
+  }
+  body:has(.chatPanel) {
+    overflow: hidden;
+  }
+}
+@media print {
+  .assistant {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .chatLog .bubble {
+    animation: answerIn 0.18s ease-out;
+  }
+}
+@keyframes answerIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+}

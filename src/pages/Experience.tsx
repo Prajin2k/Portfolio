@@ -1,0 +1,31 @@
+import { jobs, jobRoute } from "../data/profile";
+import { Title, Tags } from "../components/Common";
+import { Link } from "react-router-dom";
+export default function Experience() {
+  return (
+    <>
+      <Title tag="Professional experience" title="Where I’ve worked" />
+      <div className="timeline">
+        {jobs.map((j, i) => (
+          <article key={j.title}>
+            <Link className="card job" to={jobRoute(i)}>
+              <div>
+                <small>{j.time}</small>
+                <h2>{j.title} ↗</h2>
+                <p>{j.place}</p>
+              </div>
+              <div>
+                <h3>{j.role}</h3>
+                <p>
+                  {i ? "Full-stack development with generative AI. " : ""}
+                  {j.points[0]}
+                </p>
+                <Tags stack={j.stack} />
+              </div>
+            </Link>
+          </article>
+        ))}
+      </div>
+    </>
+  );
+}
