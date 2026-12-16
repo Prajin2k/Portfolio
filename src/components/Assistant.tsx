@@ -8,13 +8,14 @@ import "../styles/assistant.css";
 // Remember the actual order in the answer, without storing model prose as trusted history.
 function projectOrder(text: string) {
   const words = text.toLowerCase();
-  return projects
+  const ordered = projects
     .map((p) => p.title.split(" —")[0])
     .map((name) => ({ name, index: words.indexOf(name.toLowerCase()) }))
     .filter((x) => x.index >= 0)
     .sort((a, b) => a.index - b.index)
-    .map((x) => x.name)
-    .join(" and ");
+    .map((x) => x.name);
+  if (ordered.length > 1) return "Projects in order: " + ordered.join(", ");
+  return ordered[0] ?? "";
 }
 const Markdown = lazy(() => import("react-markdown"));
 const examples = [

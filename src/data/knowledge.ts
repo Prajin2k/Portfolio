@@ -17,9 +17,25 @@ export const contact =
   ") · [GitHub](" +
   github +
   ")";
+export const availabilityProfile = {
+  open: true,
+  roles: [
+    "software development",
+    "full-stack development",
+    "backend development",
+    "AI development",
+    "internships",
+    "full-time roles",
+  ],
+  currentRole: "Software Developer Intern at Zenvlo CRM",
+  note: "Do not invent immediate joining availability, salary expectations, or notice periods.",
+};
 export const availability =
-  "Current availability is not confirmed. Please contact Prajin directly. " +
-  contact;
+  "Yes, Prajin is open to relevant software development, full-stack, backend, and AI development opportunities (internships and full-time roles). He is currently gaining professional experience as a Software Developer Intern at Zenvlo CRM. Feel free to contact him to discuss suitable opportunities: [Email](mailto:" +
+  email +
+  ") · [LinkedIn](" +
+  linkedin +
+  ")";
 export const certificates =
   "No verified certification list is available in this portfolio.";
 export const refusal =

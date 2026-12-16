@@ -36,6 +36,14 @@ const strengths =
   " demonstrates retrieval over code, while " +
   names[2] +
   " applies OCR and retrieval to documents.";
+const aiStrengths =
+  "Prajin is well-suited for AI engineering and full-stack AI roles. At " +
+  jobs[0].title +
+  ", he contributed to an AI assistant that respects tenant boundaries and record-level permissions. His projects include **" +
+  names[1] +
+  "** (LangChain retrieval over codebases) and **" +
+  names[2] +
+  "** (PDF extraction, OCR and Groq-powered document chat and quizzes).";
 const goals = about
   .slice(2)
   .map((a) => a[1])
@@ -48,7 +56,7 @@ const forbidden =
 const outside =
   /\b(weather|recipe|football|cricket|politics|pizza|stock price|capital of|president|forex|bitcoin|joke|horoscope|movie|lyrics|translate)\b|write (a |an )?(poem|story|program|code|essay)|solve (this|my)|^\d+ [0-9]+$/;
 const words =
-  "prajin about developer yourself introduction introduce skills languages frameworks databases experience education internship repodecode nexcript projects zenvlo bluekode portfolio background programming technologies architecture contact github explain professional achievements certifications".split(
+  "prajin about developer development yourself introduction introduce skills skillset languages language frameworks framework databases database experience education college university internship internships repodecode nexcript projects project zenvlo bluekode sprinthive portfolio background programming technologies technology architecture contact github linkedin explain professional achievements certifications certificates knowledge capabilities capability opportunities opportunity availability available suitable responsibilities responsibility deployment deployed fullstack backend frontend engineering engineer software contribute contribution difference different compare comparison summary overview resume worked working career company companies candidate hire hiring strengths strength unique".split(
     " ",
   );
 // One insertion, deletion, substitution or adjacent swap on longer domain words.
@@ -74,16 +82,28 @@ function normalize(raw: string) {
     .replace(/[^a-z0-9]+/g, " ")
     .trim()
     .replace(
-      /\b(repo decode|nex cript|blue kode|zen vlo|back end|front end|full stack|git hub|linked in)\b/g,
+      /\b(repo decode|nex cript|blue kode|zen vlo|sprint hive|back end|front end|full stack|git hub|linked in)\b/g,
       (s) => s.replace(" ", ""),
     )
-    .replace(/\b[a-z]{4,}\b/g, (w) =>
-      words.includes(w) ? w : (words.find((t) => close(w, t)) ?? w),
-    )
+    .replace(/\b(wat|wht)\b/g, "what")
+    .replace(/\bhw\b/g, "how")
+    .replace(/\bhr\s+(done|built|made|worked|created)\b/g, "he $1")
     .replace(/\babt\b/g, "about")
     .replace(/\b(ur|yr)\b/g, "your")
     .replace(/\bu\b/g, "you")
+    .replace(/\binfo\b/g, "about")
+    .replace(/\bbg\b/g, "background")
+    .replace(/\btechs?\b/g, "technologies")
+    .replace(/\blangs?\b/g, "languages")
+    .replace(/\bprojs?\b/g, "projects")
+    .replace(/\bopps?\b/g, "opportunities")
+    .replace(/\bdev\b/g, "developer")
     .replace(/\b(pls|please|plz)\b/g, "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .replace(/\b[a-z]{4,}\b/g, (w) =>
+      words.includes(w) ? w : (words.find((t) => close(w, t)) ?? w),
+    )
     .trim();
 }
 type Turn = { answer: string; focus: number[]; topic: string; fixed: boolean };
@@ -132,11 +152,13 @@ function turn(raw: string, prev: Turn): Turn {
     return stop(refusal);
 
   if (
-    /availability|available|open to|taking offers|join us|looking for (a )?job|hiring status|can (we|i) hire|opportunit/.test(
+    /availability|available|open to|open for|taking offers|join us|looking for (a )?(job|role|work|opportunity|opportunities|internship)|hiring status|can (we|i) hire|opportunit|seeking (a )?(role|job|opportunity)/.test(
       q,
-    )
+    ) ||
+    (/\b(full ?time|part ?time)\b/.test(q) &&
+      !/experience|worked|history/.test(q))
   )
-    return stop(availability);
+    return result(availability, "availability");
   if (
     /patents?|publications?|scholarships?|design skills|personal life|salary|birthday|date of birth|married|parents|religion|home address|phone number|free time|hobbies|favorite|favourite|\bage\b|compensation|expected pay|years of experience|awards?|rankings?|gpa in school/.test(
       q,
@@ -146,6 +168,8 @@ function turn(raw: string, prev: Turn): Turn {
   const named = all
     .filter((i) => aliases[i].test(q))
     .sort((a, b) => q.search(aliases[a]) - q.search(aliases[b]));
+  if (/^projects in order\b/.test(q) && named.length)
+    return result(summary(named), "projects", named);
   const more =
     /\b(more|further|elaborate|deeper|expand|continue|details|anything else)\b/.test(
       q,
@@ -447,11 +471,16 @@ function turn(raw: string, prev: Turn): Turn {
   )
     add("experience", experience.join("\n\n"));
   if (
-    /good candidate|why .*hire|hiring|suitable|fit for|strength|good at|achievements|accomplish|stand out|hire him|hire you|qualified|consider him/.test(
+    /good candidate|why .*(hire|choose|select)|hiring|suitable|fit for|strength|good at|achievements|accomplish|stand out|different from|unique|hire him|hire you|qualified|consider him/.test(
       q,
     )
   )
-    add("strengths", strengths);
+    add(
+      "strengths",
+      /\bai\b|artificial intelligence|machine learning|llm/.test(q)
+        ? aiStrengths
+        : strengths,
+    );
   if (/goal|interest|aspir|future|next step|career plan|passion/.test(q))
     add("goals", "Prajin describes his direction this way. “" + goals + "”");
   const categories = [
@@ -467,7 +496,7 @@ function turn(raw: string, prev: Turn): Turn {
     .map((r, i) => (r.test(q) ? i : -1))
     .filter((i) => i >= 0);
   const list =
-    /projects|portfolio work|what .*built|what .*developed|applications|showcase/.test(
+    /projects|portfolio work|what .*(built|developed|done|created|made)|applications|showcase/.test(
       q,
     );
   if (/\b(java|python|javascript|typescript|sql)\b/.test(q)) selected.push(0);
@@ -485,7 +514,11 @@ function turn(raw: string, prev: Turn): Turn {
       lines.push(summary([1, 2]));
     add("skills", lines.join("\n\n"));
   } else if (
-    /skills|abilities|capabilit|tech(nical|nologies)?|stack|programming|fullstack|coding|\b(java|python|sql|javascript|typescript|mern)\b/.test(
+    /skills|skillset|abilities|capabilit|knowledge|competenc|proficienc|tech(nical|nologies)?|stack|programming|fullstack|coding|\b(java|python|sql|javascript|typescript|mern)\b/.test(
+      q,
+    ) ||
+    /\bwhat (?:does|do) (?:he|prajin|you) know\b/.test(q) ||
+    /\bwhat (?:can|could) (?:he|prajin|you) (?:do|build|develop|create|make)\b/.test(
       q,
     )
   )
