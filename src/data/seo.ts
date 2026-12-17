@@ -16,14 +16,14 @@ const pages: Record<string, Omit<PageMeta, "canonical">> = {
       "Prajin M is a Software & AI Developer and Computer Science Engineering student specializing in full-stack development, backend engineering and Generative AI. Explore his professional experience, projects and live applications.",
   },
   "/about": {
-    title: "About Prajin M | Software & AI Developer",
+    title: "About Prajin M | Software & AI Developer — GCT Coimbatore",
     description:
-      "Learn about Prajin M (PrajinDev), a Computer Science Engineering student at GCT Coimbatore building full-stack SaaS, backend systems and AI applications.",
+      "About Prajin M (Prajin2k), a Computer Science Engineering student at Government College of Technology (GCT), Coimbatore, building full-stack SaaS and AI applications.",
   },
   "/experience": {
-    title: "Experience | Prajin M — Software & AI Developer",
+    title: "Experience | Prajin M — Software Developer Intern at Zenvlo CRM",
     description:
-      "Explore Prajin M's software engineering experience, including his Software Developer Intern role at Zenvlo CRM and Web Development Intern role at BlueKode Academy.",
+      "Professional software engineering experience of Prajin M, including Software Developer Intern at Zenvlo CRM and Web Development Intern at BlueKode Academy.",
   },
   "/experience/zenvlo": {
     title: "Zenvlo CRM Internship | Prajin M",
@@ -36,9 +36,9 @@ const pages: Record<string, Omit<PageMeta, "canonical">> = {
       "Web Development Intern experience at BlueKode Academy: building Nexcript with React, Express.js, MongoDB, JWT authentication, OCR and Groq API.",
   },
   "/projects": {
-    title: "Projects | Prajin M — SaaS & AI Applications",
+    title: "Projects by Prajin M | AI, Full-Stack & Software Developer",
     description:
-      "Browse software and AI projects by Prajin M (PrajinDev), including Zenvlo CRM, RepoDecode AI Codebase Assistant, Nexcript AI Research Assistant and Sprint Hive.",
+      "Explore software, full-stack and AI developer projects by Prajin M (Prajin2k), including RepoDecode AI Codebase Assistant, Nexcript AI Research Assistant, Zenvlo CRM and Sprint Hive.",
   },
   "/projects/ai-codebase-assistant": {
     title: "RepoDecode — AI Codebase Assistant | Prajin M",
@@ -76,14 +76,14 @@ const pages: Record<string, Omit<PageMeta, "canonical">> = {
       "Interactive Developer Lab by Prajin M featuring system architecture diagrams, a portfolio terminal and API workflow exploration.",
   },
   "/resume": {
-    title: "Resume | Prajin M — Software & AI Developer",
+    title: "Prajin M Resume | Software Engineer & AI Developer",
     description:
-      "Preview and download Prajin M's Software & AI Developer resume covering Zenvlo CRM, BlueKode Academy, full-stack projects and GCT Coimbatore education.",
+      "View and download the Prajin M Resume — Software Engineer & AI Developer with experience at Zenvlo CRM, BlueKode Academy and GCT Coimbatore.",
   },
   "/contact": {
-    title: "Contact Prajin M | Software & AI Developer",
+    title: "Contact Prajin M (Prajin2k) | Prajin Portfolio",
     description:
-      "Contact Prajin M (PrajinDev) for software development, full-stack, backend and AI engineering opportunities via Email, LinkedIn or GitHub.",
+      "Connect with Prajin M (Prajin2k) via Prajin's portfolio for software engineering, full-stack, backend and AI development opportunities.",
   },
 };
 

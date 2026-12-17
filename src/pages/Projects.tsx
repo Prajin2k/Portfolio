@@ -25,7 +25,11 @@ export default function Projects() {
   });
   return (
     <>
-      <Title tag="Selected work" title="Projects" />
+      <Title
+        tag="Selected work"
+        title="Projects"
+        desc="Full-stack, backend and AI applications built by Prajin M."
+      />
       <div className="search">
         <input
           type="search"

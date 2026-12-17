@@ -12,7 +12,7 @@ export default function Contact() {
         <Title
           tag="Contact"
           title="Let’s talk"
-          desc="Have a software development opportunity or a question about my projects? I’d love to hear from you."
+          desc="Have a software development opportunity or a question about Prajin M’s portfolio and projects? Connect via email, GitHub (Prajin2k) or LinkedIn."
         />
         <div className="buttons">
           <a href={"mailto:" + email}>{email}</a>

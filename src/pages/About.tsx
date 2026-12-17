@@ -11,8 +11,10 @@ export default function About() {
             the interface to the database and back.”
           </blockquote>
           <p>
-            When a flow breaks, I reproduce it, isolate the failing request and
-            test the fix at the boundary where it failed.
+            I am Prajin M, a Computer Science and Engineering student at
+            Government College of Technology (GCT), Coimbatore. When a flow
+            breaks, I reproduce it, isolate the failing request and test the fix
+            at the boundary where it failed.
           </p>
           <Next to="/skills">Explore my skills</Next>
         </aside>

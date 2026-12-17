@@ -24,8 +24,9 @@ export default function Resume() {
           My Resume<b>.</b>
         </h1>
         <p>
-          Explore my professional experience, technical expertise, projects and
-          academic journey.
+          Prajin M — Software &amp; AI Developer. Explore my software
+          engineering experience, technical expertise, projects and academic
+          journey.
         </p>
         <PdfActions />
       </div>

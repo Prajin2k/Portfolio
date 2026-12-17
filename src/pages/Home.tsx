@@ -43,9 +43,9 @@ export default function Home() {
             </h1>
             <Typewriter titles={roles} />
             <p>
-              I build scalable software, intelligent AI-powered applications,
-              and reliable backend systems that transform ideas into real-world
-              solutions.
+              I build scalable full-stack software, intelligent AI-powered
+              applications, and reliable backend systems that transform ideas
+              into real-world solutions.
             </p>
             <div className="buttons">
               <Link

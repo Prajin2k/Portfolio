@@ -4,7 +4,11 @@ import { Link } from "react-router-dom";
 export default function Experience() {
   return (
     <>
-      <Title tag="Professional experience" title="Where I’ve worked" />
+      <Title
+        tag="Professional experience"
+        title="Where I’ve worked"
+        desc="Software Developer Intern at Zenvlo CRM and Web Development Intern at BlueKode Academy."
+      />
       <div className="timeline">
         {jobs.map((j, i) => (
           <article key={j.title}>
