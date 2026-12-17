@@ -1,5 +1,5 @@
 export const SITE_URL = "https://prajindev.vercel.app";
-export const SITE_NAME = "PrajinDev — Prajin M Portfolio";
+export const SITE_NAME = "Prajin M";
 export const OG_IMAGE = SITE_URL + "/og-image.png";
 
 export type PageMeta = {
