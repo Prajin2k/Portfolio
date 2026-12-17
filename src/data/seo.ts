@@ -51,9 +51,9 @@ const pages: Record<string, Omit<PageMeta, "canonical">> = {
       "Nexcript by Prajin M: turn PDFs and scanned documents into summaries, practice quizzes and contextual AI chat using OCR, Groq API, Express.js and MongoDB.",
   },
   "/projects/sprint-hive": {
-    title: "Sprint Hive — Agile Project Management | Prajin M",
+    title: "SprintHive — Agile Project Management | Prajin M",
     description:
-      "Sprint Hive by Prajin M: full-stack Kanban sprint planning, backlog management, issue tracking and JWT role-based access built with React, Express.js and MongoDB.",
+      "SprintHive by Prajin M: multi-tenant Kanban sprint planning, bug tracking, real-time Socket.io collaboration, RBAC, and private Cloudinary attachments.",
   },
   "/projects/zenvlo-crm": {
     title: "Zenvlo CRM Case Study | Prajin M",

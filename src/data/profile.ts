@@ -117,23 +117,24 @@ export const projects = [
       "Reading a directory tree alone makes it hard to follow a request across an unfamiliar repository.",
     solution:
       "Explore a repository as an interactive workflow and ask questions about the code behind it.",
-    work: "I built repository ingestion, dependency mapping, React Flow diagrams and repository-aware chat.",
-    path: "React Flow → Node.js / Express → MongoDB + LangChain retrieval → LLM APIs",
+    work: "I built GitHub, ZIP, and folder repository ingestion, dependency mapping, React Flow diagrams, and semantic RAG chat.",
+    path: "React Flow → Node.js / Express → MongoDB Atlas + Gemini Embeddings → Groq LLM",
     challenge:
-      "A whole repository can exceed the model context window. Retrieval brings relevant code into each question.",
-    stack: "React Node.js Express.js MongoDB React-Flow LangChain LLMs",
+      "A whole repository can exceed the model context window. Semantic RAG retrieval brings relevant code into each question.",
+    stack: "React Node.js Express.js MongoDB React-Flow Gemini Groq",
     url: github + "/RepoDecode",
   },
   {
     title: "Nexcript — AI Research Assistant",
     slug: "ai-research-assistant",
     demo: "https://nexcript.vercel.app",
-    url: github + "/Nexcript",
+    url: github + "/Ai_Research_Assistant",
     features: [
       "Document uploads",
       "OCR",
       "Summaries",
       "Practice quizzes",
+      "Flashcards",
       "Document chat",
     ],
     icon: BookOpen,
@@ -142,34 +143,38 @@ export const projects = [
     problem:
       "Students need a way to revisit key concepts across long documents and scanned pages.",
     solution:
-      "Turn uploaded documents into summaries, practice quizzes and searchable conversations.",
-    work: "I built document uploads, OCR, multiple-choice generation, chat and authenticated study history.",
-    path: "React → Node.js / Express → text extraction + OCR → Groq, with MongoDB history",
+      "Turn uploaded documents into summaries, flashcards, practice quizzes and searchable conversations.",
+    work: "I built magic-byte validated GridFS uploads, PDF.js extraction, Tesseract OCR, flashcards, MCQ quizzes, and document chat.",
+    path: "React → Node.js / Express 5 → GridFS + PDF.js / OCR → Groq LLM",
     challenge:
       "Scanned pages can return empty text. OCR provides text for retrieval when direct extraction falls short.",
-    stack: "React Node.js Express.js MongoDB Groq OCR JWT",
+    stack: "React Node.js Express.js MongoDB GridFS Groq OCR JWT",
   },
   {
-    title: "Sprint Hive",
+    title: "SprintHive",
+    slug: "sprint-hive",
+    demo: "https://sprinthive.vercel.app",
     url: github + "/SprintHive",
     features: [
-      "Sprint planning",
-      "Backlog management",
-      "Issue tracking",
+      "Multi-org workspaces",
+      "Sprint planning & Kanban",
+      "Bug tracking & labels",
+      "Real-time Socket.io",
       "Role-based access",
+      "Analytics & PDF reports",
     ],
     icon: PanelsTopLeft,
     kind: "Project management",
     tags: ["SaaS", "Full-Stack", "Backend"],
     problem:
-      "Teams working across projects can lose track of why issues changed or which sprint owns them.",
+      "Teams working across projects can lose track of why issues changed, who has access, or which sprint owns them.",
     solution:
-      "Organize backlogs, plan sprints and track issues on a shared Kanban dashboard.",
-    work: "I designed the REST APIs, MongoDB schemas, role checks and issue activity tracking.",
-    path: "React → Express / Node.js → MongoDB",
+      "Plan. Collaborate. Deliver. Organize backlogs, sprints, bugs, and real-time Kanban boards in a multi-tenant workspace.",
+    work: "I engineered the Express REST APIs, MongoDB schemas, 5-role RBAC, Socket.io real-time sync, Brevo HTTPS email, and private Cloudinary attachments.",
+    path: "React + Redux → Express / Socket.io → MongoDB + Cloudinary",
     challenge:
-      "Users may have different responsibilities across projects. JWT authentication and role-based access govern issue actions.",
-    stack: "React Node.js Express.js MongoDB JWT",
+      "Multi-tenant workspaces require strict isolation. Short-lived JWTs, refresh rotation, IDOR guards, Socket.io room checks, and expiring signed URLs protect every resource.",
+    stack: "React Redux Node.js Express.js MongoDB Socket.io Cloudinary JWT",
   },
 ];
 export const skills = [
