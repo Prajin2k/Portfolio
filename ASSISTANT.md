@@ -22,7 +22,7 @@ I ran the original lookup against representative questions. “Who is Prajin?”
 | Explain about him | Rejected | Gives the same professional overview |
 | Why should we hire him? | Stated that availability was unknown | Cites permission tests, CRM delivery, code retrieval and OCR |
 | Which one uses RAG? | Generic biography | Identifies RepoDecode as the clearest example and distinguishes Nexcript document retrieval |
-| Give me its GitHub link | Generic biography | After the RAG discussion returns https://github.com/Prajin2k/CodeBase_assistant |
+| Give me its GitHub link | Generic biography | After the RAG discussion returns https://github.com/Prajin2k/RepoDecode |
 
 ## Verification and limitations
 

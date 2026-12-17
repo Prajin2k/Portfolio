@@ -39,7 +39,7 @@
     {
       "q": "Explain the second one",
       "follow": 1,
-      "answer": "RepoDecode — AI Codebase Assistant — Explore a repository as an interactive workflow and ask questions about the code behind it.\n\nPrajin built repository ingestion, dependency mapping, React Flow diagrams and repository-aware chat.\n\nReact Flow → Node.js / Express → MongoDB + LangChain retrieval → LLM APIs\n\nGitHub · Live demo https://github.com/Prajin2k/CodeBase_assistant https://repodecode.vercel.app/",
+      "answer": "RepoDecode — AI Codebase Assistant — Explore a repository as an interactive workflow and ask questions about the code behind it.\n\nPrajin built repository ingestion, dependency mapping, React Flow diagrams and repository-aware chat.\n\nReact Flow → Node.js / Express → MongoDB + LangChain retrieval → LLM APIs\n\nGitHub · Live demo https://github.com/Prajin2k/RepoDecode https://repodecode.vercel.app/",
       "pass": true,
       "e": "RepoDecode|LangChain"
     },
@@ -162,7 +162,7 @@
     },
     {
       "q": "Explain Repo Decode",
-      "answer": "RepoDecode — AI Codebase Assistant — Explore a repository as an interactive workflow and ask questions about the code behind it.\n\nPrajin built repository ingestion, dependency mapping, React Flow diagrams and repository-aware chat.\n\nReact Flow → Node.js / Express → MongoDB + LangChain retrieval → LLM APIs\n\nGitHub · Live demo https://github.com/Prajin2k/CodeBase_assistant https://repodecode.vercel.app/",
+      "answer": "RepoDecode — AI Codebase Assistant — Explore a repository as an interactive workflow and ask questions about the code behind it.\n\nPrajin built repository ingestion, dependency mapping, React Flow diagrams and repository-aware chat.\n\nReact Flow → Node.js / Express → MongoDB + LangChain retrieval → LLM APIs\n\nGitHub · Live demo https://github.com/Prajin2k/RepoDecode https://repodecode.vercel.app/",
       "pass": true,
       "e": "LangChain"
     },
@@ -325,13 +325,13 @@
     },
     {
       "q": "Explain RepoDecode",
-      "answer": "RepoDecode — AI Codebase Assistant — Explore a repository as an interactive workflow and ask questions about the code behind it.\n\nPrajin built repository ingestion, dependency mapping, React Flow diagrams and repository-aware chat.\n\nReact Flow → Node.js / Express → MongoDB + LangChain retrieval → LLM APIs\n\nGitHub · Live demo https://github.com/Prajin2k/CodeBase_assistant https://repodecode.vercel.app/",
+      "answer": "RepoDecode — AI Codebase Assistant — Explore a repository as an interactive workflow and ask questions about the code behind it.\n\nPrajin built repository ingestion, dependency mapping, React Flow diagrams and repository-aware chat.\n\nReact Flow → Node.js / Express → MongoDB + LangChain retrieval → LLM APIs\n\nGitHub · Live demo https://github.com/Prajin2k/RepoDecode https://repodecode.vercel.app/",
       "pass": true,
       "e": "dependency|LangChain"
     },
     {
       "q": "Explain Nexcript",
-      "answer": "Nexcript — AI Research Assistant — Turn uploaded documents into summaries, practice quizzes and searchable conversations.\n\nPrajin built document uploads, OCR, multiple-choice generation, chat and authenticated study history.\n\nReact → Node.js / Express → text extraction + OCR → Groq, with MongoDB history\n\nGitHub · Live demo https://github.com/Prajin2k/Ai_Research_Assistant https://nexcript.vercel.app/",
+      "answer": "Nexcript — AI Research Assistant — Turn uploaded documents into summaries, practice quizzes and searchable conversations.\n\nPrajin built document uploads, OCR, multiple-choice generation, chat and authenticated study history.\n\nReact → Node.js / Express → text extraction + OCR → Groq, with MongoDB history\n\nGitHub · Live demo https://github.com/Prajin2k/Nexcript https://nexcript.vercel.app/",
       "pass": true,
       "e": "quizzes|OCR"
     },
@@ -541,7 +541,7 @@
     },
     {
       "q": "Tell me about Nexcrpit",
-      "answer": "Nexcript — AI Research Assistant — Turn uploaded documents into summaries, practice quizzes and searchable conversations.\n\nPrajin built document uploads, OCR, multiple-choice generation, chat and authenticated study history.\n\nReact → Node.js / Express → text extraction + OCR → Groq, with MongoDB history\n\nGitHub · Live demo https://github.com/Prajin2k/Ai_Research_Assistant https://nexcript.vercel.app/",
+      "answer": "Nexcript — AI Research Assistant — Turn uploaded documents into summaries, practice quizzes and searchable conversations.\n\nPrajin built document uploads, OCR, multiple-choice generation, chat and authenticated study history.\n\nReact → Node.js / Express → text extraction + OCR → Groq, with MongoDB history\n\nGitHub · Live demo https://github.com/Prajin2k/Nexcript https://nexcript.vercel.app/",
       "pass": true,
       "e": "OCR"
     },
@@ -631,9 +631,9 @@
     },
     {
       "q": "Give me GitHub links for all projects",
-      "answer": "Zenvlo CRM · Private company project. No public repository or demo is listed.\n\nRepoDecode · GitHub\n\nNexcript · GitHub\n\nSprint Hive · GitHub https://github.com/Prajin2k/CodeBase_assistant https://github.com/Prajin2k/Ai_Research_Assistant https://github.com/Prajin2k/SprintHive",
+      "answer": "Zenvlo CRM · Private company project. No public repository or demo is listed.\n\nRepoDecode · GitHub\n\nNexcript · GitHub\n\nSprint Hive · GitHub https://github.com/Prajin2k/RepoDecode https://github.com/Prajin2k/Nexcript https://github.com/Prajin2k/SprintHive",
       "pass": true,
-      "e": "CodeBase_assistant|Ai_Research_Assistant|SprintHive"
+      "e": "RepoDecode|Nexcript|SprintHive"
     },
     {
       "q": "Tell me about his projects",
@@ -658,9 +658,9 @@
     {
       "q": "Give me its GitHub link",
       "follow": 1,
-      "answer": "RepoDecode · GitHub https://github.com/Prajin2k/CodeBase_assistant",
+      "answer": "RepoDecode · GitHub https://github.com/Prajin2k/RepoDecode",
       "pass": true,
-      "e": "CodeBase_assistant"
+      "e": "RepoDecode"
     },
     {
       "q": "Give me its live demo",
@@ -686,9 +686,9 @@
     {
       "q": "Give me the link",
       "follow": 1,
-      "answer": "RepoDecode · GitHub · Live demo https://github.com/Prajin2k/CodeBase_assistant https://repodecode.vercel.app/",
+      "answer": "RepoDecode · GitHub · Live demo https://github.com/Prajin2k/RepoDecode https://repodecode.vercel.app/",
       "pass": true,
-      "e": "CodeBase_assistant"
+      "e": "RepoDecode"
     },
     {
       "q": "What about his experience?",
@@ -727,13 +727,13 @@
     {
       "q": "Give me the first one’s GitHub",
       "follow": 1,
-      "answer": "Nexcript · GitHub https://github.com/Prajin2k/Ai_Research_Assistant",
+      "answer": "Nexcript · GitHub https://github.com/Prajin2k/Nexcript",
       "pass": true,
-      "e": "Ai_Research_Assistant"
+      "e": "Nexcript"
     },
     {
       "q": "Explain Nexcript",
-      "answer": "Nexcript — AI Research Assistant — Turn uploaded documents into summaries, practice quizzes and searchable conversations.\n\nPrajin built document uploads, OCR, multiple-choice generation, chat and authenticated study history.\n\nReact → Node.js / Express → text extraction + OCR → Groq, with MongoDB history\n\nGitHub · Live demo https://github.com/Prajin2k/Ai_Research_Assistant https://nexcript.vercel.app/",
+      "answer": "Nexcript — AI Research Assistant — Turn uploaded documents into summaries, practice quizzes and searchable conversations.\n\nPrajin built document uploads, OCR, multiple-choice generation, chat and authenticated study history.\n\nReact → Node.js / Express → text extraction + OCR → Groq, with MongoDB history\n\nGitHub · Live demo https://github.com/Prajin2k/Nexcript https://nexcript.vercel.app/",
       "pass": true,
       "e": "OCR"
     },
@@ -747,7 +747,7 @@
     {
       "q": "Give me the link",
       "follow": 1,
-      "answer": "Nexcript · GitHub · Live demo https://github.com/Prajin2k/Ai_Research_Assistant https://nexcript.vercel.app/",
+      "answer": "Nexcript · GitHub · Live demo https://github.com/Prajin2k/Nexcript https://nexcript.vercel.app/",
       "pass": true,
       "e": "nexcript.vercel.app"
     },
@@ -860,7 +860,7 @@
     {
       "q": "Explain the second one.",
       "follow": 1,
-      "answer": "RepoDecode — AI Codebase Assistant — Explore a repository as an interactive workflow and ask questions about the code behind it.\n\nPrajin built repository ingestion, dependency mapping, React Flow diagrams and repository-aware chat.\n\nReact Flow → Node.js / Express → MongoDB + LangChain retrieval → LLM APIs\n\nGitHub · Live demo https://github.com/Prajin2k/CodeBase_assistant https://repodecode.vercel.app/",
+      "answer": "RepoDecode — AI Codebase Assistant — Explore a repository as an interactive workflow and ask questions about the code behind it.\n\nPrajin built repository ingestion, dependency mapping, React Flow diagrams and repository-aware chat.\n\nReact Flow → Node.js / Express → MongoDB + LangChain retrieval → LLM APIs\n\nGitHub · Live demo https://github.com/Prajin2k/RepoDecode https://repodecode.vercel.app/",
       "pass": true,
       "e": "RepoDecode|LangChain"
     },
@@ -874,9 +874,9 @@
     {
       "q": "Give me its GitHub link.",
       "follow": 1,
-      "answer": "RepoDecode · GitHub https://github.com/Prajin2k/CodeBase_assistant",
+      "answer": "RepoDecode · GitHub https://github.com/Prajin2k/RepoDecode",
       "pass": true,
-      "e": "CodeBase_assistant"
+      "e": "RepoDecode"
     }
   ],
   "errors": []

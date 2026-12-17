@@ -122,13 +122,13 @@ export const projects = [
     challenge:
       "A whole repository can exceed the model context window. Retrieval brings relevant code into each question.",
     stack: "React Node.js Express.js MongoDB React-Flow LangChain LLMs",
-    url: github + "/CodeBase_assistant",
+    url: github + "/RepoDecode",
   },
   {
     title: "Nexcript — AI Research Assistant",
     slug: "ai-research-assistant",
     demo: "https://nexcript.vercel.app",
-    url: github + "/Ai_Research_Assistant",
+    url: github + "/Nexcript",
     features: [
       "Document uploads",
       "OCR",

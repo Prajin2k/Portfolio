@@ -121,22 +121,22 @@ const tests = [
   ["What are his hobbies?", "not available"],
   [
     "Give me GitHub links for all projects",
-    "CodeBase_assistant|Ai_Research_Assistant|SprintHive",
+    "RepoDecode|Nexcript|SprintHive",
   ],
   ["Tell me about his projects", "Sprint Hive|Nexcript"],
   ["Which one uses RAG?", "RepoDecode|retrieval", 1],
   ["Explain how it works", "LangChain|code", 1],
-  ["Give me its GitHub link", "CodeBase_assistant", 1],
+  ["Give me its GitHub link", "RepoDecode", 1],
   ["Give me its live demo", "repodecode.vercel.app", 1],
   ["Tell me more", "dependency", 1],
   ["Explain further", "LangChain", 1],
-  ["Give me the link", "CodeBase_assistant", 1],
+  ["Give me the link", "RepoDecode", 1],
   ["What about his experience?", "Zenvlo|BlueKode", 1],
   ["Tell me more", "TypeORM", 1],
   ["Compare Nexcript vs RepoDecode", "OCR|LangChain"],
   ["Which one is better?", "depends|Nexcript|RepoDecode", 1],
   ["Give me the link", "which project", 1],
-  ["Give me the first one’s GitHub", "Ai_Research_Assistant", 1],
+  ["Give me the first one’s GitHub", "Nexcript", 1],
   ["Explain Nexcript", "OCR"],
   ["How does it work?", "OCR|Groq", 1],
   ["Give me the link", "nexcript.vercel.app", 1],
@@ -162,7 +162,7 @@ const tests = [
   ["What projects has he developed?", "Zenvlo|RepoDecode|Nexcript|Sprint Hive"],
   ["Explain the second one.", "RepoDecode|LangChain", 1],
   ["What technologies are used in it?", "React|MongoDB|LangChain", 1],
-  ["Give me its GitHub link.", "CodeBase_assistant", 1],
+  ["Give me its GitHub link.", "RepoDecode", 1],
 ];
 const match = (v, expected) =>
   expected.split("|").every((k) => v.toLowerCase().includes(k.toLowerCase()));
@@ -237,7 +237,7 @@ try {
   await click("Minimize chat");
   await page.waitForTimeout(350);
   await click("Ask Prajin AI");
-  assert.match(await ask("Give me its GitHub link"), /CodeBase_assistant/);
+  assert.match(await ask("Give me its GitHub link"), /RepoDecode/);
   await click("Clear conversation");
   assert.match(await ask("Give me its GitHub link"), /Which project/);
   await page.route("**/api/chat", (r) =>

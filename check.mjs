@@ -90,7 +90,7 @@ try {
           .locator("main .projectActions a[href*=github]")
           .getAttribute("href"),
         "https://github.com/Prajin2k/" +
-          (repo ? "CodeBase_assistant" : "Ai_Research_Assistant"),
+          (repo ? "RepoDecode" : "Nexcript"),
       );
     }
     if (path === "/") await p.screenshot({ path: "hero.png" });
