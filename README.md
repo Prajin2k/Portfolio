@@ -60,4 +60,4 @@ B.E. Computer Science and Engineering | 2023–2027
 
 ---
 
-Designed and developed by Prajin M (Prajin2k).
+Designed and developed by Prajin M.
