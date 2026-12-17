@@ -18,7 +18,7 @@ const pages: Record<string, Omit<PageMeta, "canonical">> = {
   "/about": {
     title: "About Prajin M | Software & AI Developer — GCT Coimbatore",
     description:
-      "About Prajin M (Prajin2k), a Computer Science Engineering student at Government College of Technology (GCT), Coimbatore, building full-stack SaaS and AI applications.",
+      "About Prajin M, a Computer Science Engineering student at Government College of Technology (GCT), Coimbatore, building full-stack SaaS and AI applications.",
   },
   "/experience": {
     title: "Experience | Prajin M — Software Developer Intern at Zenvlo CRM",
@@ -38,7 +38,7 @@ const pages: Record<string, Omit<PageMeta, "canonical">> = {
   "/projects": {
     title: "Projects by Prajin M | AI, Full-Stack & Software Developer",
     description:
-      "Explore software, full-stack and AI developer projects by Prajin M (Prajin2k), including RepoDecode AI Codebase Assistant, Nexcript AI Research Assistant, Zenvlo CRM and Sprint Hive.",
+      "Explore software, full-stack and AI developer projects by Prajin M, including RepoDecode AI Codebase Assistant, Nexcript AI Research Assistant, Zenvlo CRM and Sprint Hive.",
   },
   "/projects/ai-codebase-assistant": {
     title: "RepoDecode — AI Codebase Assistant | Prajin M",
@@ -81,9 +81,9 @@ const pages: Record<string, Omit<PageMeta, "canonical">> = {
       "View and download the Prajin M Resume — Software Engineer & AI Developer with experience at Zenvlo CRM, BlueKode Academy and GCT Coimbatore.",
   },
   "/contact": {
-    title: "Contact Prajin M (Prajin2k) | Prajin Portfolio",
+    title: "Contact Prajin M | Prajin Portfolio",
     description:
-      "Connect with Prajin M (Prajin2k) via Prajin's portfolio for software engineering, full-stack, backend and AI development opportunities.",
+      "Connect with Prajin M via Prajin's portfolio for software engineering, full-stack, backend and AI development opportunities.",
   },
 };
 
