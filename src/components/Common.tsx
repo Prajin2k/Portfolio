@@ -25,18 +25,40 @@ export function Title({
   tag,
   title,
   desc,
+  logo,
+  logoAlt,
+  zenvlo,
 }: {
   tag: string;
   title: string;
   desc?: string;
+  logo?: string;
+  logoAlt?: string;
+  zenvlo?: boolean;
 }) {
   return (
     <div className="title">
       <small>{tag}</small>
-      <h1>
-        {title}
-        <b>.</b>
-      </h1>
+      {logo ? (
+        <div className="titleRow">
+          <img
+            className={"titleLogo" + (zenvlo ? " zenvloLogo" : "")}
+            src={logo}
+            alt={logoAlt ?? title + " logo"}
+            width={zenvlo ? 56 : 40}
+            height={zenvlo ? 34 : 40}
+          />
+          <h1>
+            {title}
+            <b>.</b>
+          </h1>
+        </div>
+      ) : (
+        <h1>
+          {title}
+          <b>.</b>
+        </h1>
+      )}
       {desc && <p>{desc}</p>}
     </div>
   );
@@ -92,7 +114,13 @@ export function Card({ i }: { i: number }) {
       onPointerLeave={(e) => (e.currentTarget.style.transform = "")}
     >
       <div className="art">
-        <p.icon />
+        <img
+          className={"projectLogo" + (i === 0 ? " zenvloLogo" : "")}
+          src={p.logo}
+          alt={p.logoAlt}
+          width={i === 0 ? 98 : 74}
+          height={i === 0 ? 60 : 74}
+        />
         <ArrowUpRight />
       </div>
       <small>

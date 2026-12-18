@@ -550,20 +550,60 @@ article {
     radial-gradient(circle, var(--wash), transparent 72%),
     radial-gradient(var(--line) 1px, transparent 1px) 0 0/14px 14px;
 }
-.art svg:first-child {
+.art svg:first-child,
+.art .projectLogo {
   width: 74px;
   height: 74px;
   color: var(--accent);
   stroke-width: 1.2;
+  object-fit: contain;
   transition: transform 0.4s;
+}
+.art .projectLogo.zenvloLogo {
+  width: 98px;
+  height: 60px;
 }
 .art svg:last-child {
   position: absolute;
   top: 8px;
   right: 8px;
 }
-.project:hover .art svg:first-child {
+.project:hover .art svg:first-child,
+.project:hover .art .projectLogo {
   transform: scale(1.12) rotate(-6deg);
+}
+[data-theme="light"] .zenvloLogo {
+  filter: invert(1);
+}
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 13px 0 20px;
+}
+.titleRow h1 {
+  margin: 0;
+}
+.titleLogo {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.titleLogo.zenvloLogo {
+  width: 56px;
+  height: 34px;
+}
+.expHead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.expLogo {
+  width: 34px;
+  height: 21px;
+  object-fit: contain;
+  flex-shrink: 0;
 }
 blockquote {
   font-size: clamp(24px, 2.6vw, 38px);

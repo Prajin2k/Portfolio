@@ -9,6 +9,9 @@ export default function Zenvlo() {
       <Title
         tag={j.time + " / " + j.place}
         title={j.title}
+        logo="/logos/zenvlo.svg"
+        logoAlt="Zenvlo CRM logo"
+        zenvlo
         desc={
           j.role +
           " · I contribute to a multi-tenant SaaS product that brings sales, customer support and project delivery together."

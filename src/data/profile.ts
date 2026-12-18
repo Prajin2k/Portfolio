@@ -53,7 +53,7 @@ export const jobs = [
   {
     title: "Zenvlo CRM",
     role: "Software Developer Intern",
-    time: "Nov 2026 – Present",
+    time: "November 2026 – Present",
     place: "Remote",
     points: [
       "Connected React and TypeScript views to NestJS REST APIs, PostgreSQL migrations and Redis-backed services.",
@@ -80,6 +80,8 @@ export const projects = [
   {
     title: "Zenvlo CRM",
     privateRepo: true,
+    logo: "/logos/zenvlo.svg",
+    logoAlt: "Zenvlo CRM logo",
     features: [
       "Customer summaries",
       "Support tickets",
@@ -103,6 +105,8 @@ export const projects = [
   {
     title: "RepoDecode — AI Codebase Assistant",
     slug: "ai-codebase-assistant",
+    logo: "/logos/repodecode.svg",
+    logoAlt: "RepoDecode logo",
     demo: "https://repodecode.vercel.app",
     features: [
       "Repository ingestion",
@@ -127,8 +131,10 @@ export const projects = [
   {
     title: "Nexcript — AI Research Assistant",
     slug: "ai-research-assistant",
+    logo: "/logos/nexcript.svg",
+    logoAlt: "Nexcript logo",
     demo: "https://nexcript.vercel.app",
-    url: github + "/Ai_Research_Assistant",
+    url: github + "/Nexcript",
     features: [
       "Document uploads",
       "OCR",
@@ -153,6 +159,8 @@ export const projects = [
   {
     title: "SprintHive",
     slug: "sprint-hive",
+    logo: "/logos/sprinthive.svg",
+    logoAlt: "SprintHive logo",
     demo: "https://sprinthive.vercel.app",
     url: github + "/SprintHive",
     features: [

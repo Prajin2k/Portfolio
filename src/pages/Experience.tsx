@@ -15,7 +15,20 @@ export default function Experience() {
             <Link className="card job" to={jobRoute(i)}>
               <div>
                 <small>{j.time}</small>
-                <h2>{j.title} ↗</h2>
+                {i === 0 ? (
+                  <div className="expHead">
+                    <img
+                      className="expLogo zenvloLogo"
+                      src="/logos/zenvlo.svg"
+                      alt="Zenvlo CRM logo"
+                      width={34}
+                      height={21}
+                    />
+                    <h2>{j.title} ↗</h2>
+                  </div>
+                ) : (
+                  <h2>{j.title} ↗</h2>
+                )}
                 <p>{j.place}</p>
               </div>
               <div>

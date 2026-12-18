@@ -1,10 +1,17 @@
 import { preview } from "vite";
+import { existsSync } from "node:fs";
 const server = await preview({ preview: { host: "127.0.0.1", port: 4299 } });
 import { chromium } from "playwright-core";
 import assert from "node:assert/strict";
+const localChrome = [
+  process.env.CHROME,
+  "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe",
+  "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+].find((p) => p && existsSync(p));
 const browser = await chromium.launch({
   executablePath:
-    process.env.CHROME ||
+    localChrome ||
     (await (await import("@sparticuz/chromium")).default.executablePath()),
   args: ["--no-sandbox"],
 });

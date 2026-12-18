@@ -23,7 +23,14 @@ export default function CaseStudy() {
     next = (i + 1) % projects.length;
   return (
     <>
-      <Title tag={p.kind} title={p.title} desc={p.solution} />
+      <Title
+        tag={p.kind}
+        title={p.title}
+        desc={p.solution}
+        logo={p.logo}
+        logoAlt={p.logoAlt}
+        zenvlo={i === 0}
+      />
       <Tags stack={p.stack} />
       <div className="buttons detailActions">
         <ProjectActions i={i} />
