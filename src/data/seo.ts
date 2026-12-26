@@ -60,6 +60,11 @@ const pages: Record<string, Omit<PageMeta, "canonical">> = {
     description:
       "Zenvlo CRM engineering case study by Prajin M: sales forecasting, support tickets, PDF quotes, Kanban boards and permission-aware AI summaries with NestJS and PostgreSQL.",
   },
+  "/articles": {
+    title: "Technical Articles | Prajin M — Software & AI Developer",
+    description:
+      "Technical articles by Prajin M on software engineering, backend development, AI integration, RAG architectures and production debugging.",
+  },
   "/skills": {
     title: "Technical Skills | Prajin M — Software & AI Developer",
     description:

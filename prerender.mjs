@@ -49,7 +49,7 @@ try {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
   await page.emulateMedia({ reducedMotion: "reduce" });
   for (const route of routes) {
-    await page.goto(base + route, { waitUntil: "networkidle" });
+    await page.goto(base + route, { waitUntil: "load" });
     await page.waitForSelector("main h1", { timeout: 8000 });
     await page.waitForFunction(() => {
       const h1 = document.querySelector("main h1");
@@ -60,7 +60,7 @@ try {
     const data = await page.evaluate(() => {
       const root = document.getElementById("root");
       const clone = root.cloneNode(true);
-      clone.querySelectorAll("script, style, canvas, .assistant").forEach((el) => el.remove());
+      clone.querySelectorAll('script:not([type="application/ld+json"]), style, canvas, .assistant').forEach((el) => el.remove());
       clone.querySelectorAll("[style]").forEach((el) => {
         if (el.style.opacity === "0") el.style.opacity = "1";
         if (el.style.transform) el.style.transform = "";

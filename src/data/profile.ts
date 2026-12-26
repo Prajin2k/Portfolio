@@ -18,6 +18,7 @@ export const nav = [
   "About",
   "Experience",
   "Projects",
+  "Articles",
   "Skills",
   "Education",
   "Lab",

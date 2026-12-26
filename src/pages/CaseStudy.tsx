@@ -11,6 +11,8 @@ import {
   jobRoute,
 } from "../data/profile";
 import { Title, Next, Tags } from "../components/Common";
+import { getArticleForProject } from "../data/articles";
+import { ArrowUpRight } from "lucide-react";
 import NotFound from "./NotFound";
 export default function CaseStudy() {
   const { slug } = useParams(),
@@ -19,6 +21,7 @@ export default function CaseStudy() {
     );
   if (i < 0) return <NotFound />;
   const p = projects[i],
+    article = getArticleForProject(p.slug),
     prev = (i + projects.length - 1) % projects.length,
     next = (i + 1) % projects.length;
   return (
@@ -34,6 +37,17 @@ export default function CaseStudy() {
       <Tags stack={p.stack} />
       <div className="buttons detailActions">
         <ProjectActions i={i} />
+        {article && (
+          <a
+            href={article.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn"
+            aria-label={`Read Technical Article: ${article.title} on ${article.platform} (opens in new tab)`}
+          >
+            Read Technical Article <ArrowUpRight />
+          </a>
+        )}
         <Link className="btn" to="/projects">
           ← Back to Projects
         </Link>

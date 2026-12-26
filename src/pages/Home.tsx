@@ -9,6 +9,7 @@ import {
   CircuitBoard,
 } from "lucide-react";
 import { roles } from "../data/profile";
+import { articles } from "../data/articles";
 import { Commands } from "../context/actions";
 import { ConsoleBox } from "../components/Console";
 import { Terrain } from "../components/Terrain";
@@ -98,6 +99,51 @@ export default function Home() {
           development.
         </p>
         <CardSequence ids={[1, 0]} />
+        <div className="homeArticlesPreview">
+          <div className="homeArticlesHeader">
+            <div>
+              <small>Technical writing</small>
+              <h2>Latest Articles</h2>
+            </div>
+            <Link className="btn" to="/articles">
+              View All Articles <ArrowRight />
+            </Link>
+          </div>
+          <div className="articlesList">
+            {articles.slice(0, 2).map((article) => (
+              <article key={article.slug} className="card articlePreviewCard">
+                <div className="articleMeta">
+                  <span className="articlePlatform">{article.platform}</span>
+                  <time dateTime={article.publishedIso}>
+                    {article.publishedDate}
+                  </time>
+                  <span>By {article.author}</span>
+                </div>
+                <h3 className="articlePreviewTitle">{article.title}</h3>
+                <p className="articleDesc">{article.description}</p>
+                <div className="buttons articleActions">
+                  <a
+                    href={article.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn primary"
+                    aria-label={`Read Article: ${article.title} on ${article.platform} (opens in new tab)`}
+                  >
+                    Read Article <ArrowUpRight />
+                  </a>
+                  {article.projectSlug && (
+                    <Link
+                      className="btn"
+                      to={`/projects/${article.projectSlug}`}
+                    >
+                      View Project
+                    </Link>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
         <div className="buttons">
           <Next to="/experience">View Experience</Next>
           <Next to="/skills">Technical skills</Next>

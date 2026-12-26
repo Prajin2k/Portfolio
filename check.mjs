@@ -35,6 +35,7 @@ const paths = [
   "/projects/ai-research-assistant",
   "/projects/sprint-hive",
   "/projects/zenvlo-crm",
+  "/articles",
   "/experience",
   "/experience/bluekode",
   "/experience/zenvlo",

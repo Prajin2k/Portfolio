@@ -26,7 +26,7 @@ export const router = create([
     ),
     children: [
       { index: true, element: <Home /> },
-      ...["About", "Skills", "Education", "Lab", "Resume", "Contact"].map(
+      ...["About", "Articles", "Skills", "Education", "Lab", "Resume", "Contact"].map(
         (n) => ({ path: n.toLowerCase(), element: page(n) }),
       ),
       {
