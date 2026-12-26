@@ -47,10 +47,15 @@ function escapeHtml(s) {
 
 try {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  await page.emulateMedia({ reducedMotion: "reduce" });
   for (const route of routes) {
     await page.goto(base + route, { waitUntil: "networkidle" });
-    await page.waitForSelector("h1", { timeout: 8000 });
-    await page.waitForTimeout(350);
+    await page.waitForSelector("main h1", { timeout: 8000 });
+    await page.waitForFunction(() => {
+      const h1 = document.querySelector("main h1");
+      return Boolean(h1 && h1.textContent && h1.textContent.trim().length > 0);
+    });
+    await page.waitForTimeout(150);
 
     const data = await page.evaluate(() => {
       const root = document.getElementById("root");
@@ -65,9 +70,17 @@ try {
         desc: document.querySelector('meta[name="description"]')?.getAttribute("content") || "",
         robots: document.querySelector('meta[name="robots"]')?.getAttribute("content") || "index, follow",
         canonical: document.querySelector('link[rel="canonical"]')?.getAttribute("href") || "",
+        h1: document.querySelector("main h1")?.textContent?.trim() || "",
         bodyHtml: clone.innerHTML,
       };
     });
+
+    if (!data.title || !data.desc || !data.canonical || !data.h1 || !data.bodyHtml.trim()) {
+      throw new Error(`Prerender validation failed on route ${route}`);
+    }
+    if (route === "/" && (!data.bodyHtml.includes("Prajin M") || !data.bodyHtml.includes("Software &amp; AI Developer"))) {
+      throw new Error("Prerendered homepage missing critical hero identity text");
+    }
 
     let html = template;
     html = html.replace(/<title>[^<]*<\/title>/, `<title>${escapeHtml(data.title)}</title>`);

@@ -605,6 +605,15 @@ article {
   object-fit: contain;
   flex-shrink: 0;
 }
+.aboutPortrait {
+  width: 220px;
+  height: 220px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  object-fit: cover;
+  display: block;
+  margin-bottom: 24px;
+}
 blockquote {
   font-size: clamp(24px, 2.6vw, 38px);
   line-height: 1.4;
@@ -1586,13 +1595,19 @@ svg {
     translate: 0 0;
   }
 }
-@keyframes descend {
+@keyframes ascendVisible {
   from {
-    opacity: 0;
-    translate: 0 -24px;
+    translate: 0 14px;
   }
   to {
-    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes descend {
+  from {
+    translate: 0 -14px;
+  }
+  to {
     translate: 0 0;
   }
 }
@@ -1627,7 +1642,7 @@ svg {
     animation: breathe 7s ease-in-out alternate infinite;
   }
   .hero .badge {
-    animation: ascend 0.45s var(--curve) 0.12s backwards;
+    animation: ascendVisible 0.45s var(--curve) 0.05s backwards;
   }
   .hero h1,
   .hero .buttons,
@@ -1638,32 +1653,32 @@ svg {
     animation: none;
   }
   .hero h1 span {
-    animation: appear 0.4s var(--curve) 0.22s backwards;
+    animation: ascendVisible 0.4s var(--curve) 0.08s backwards;
   }
   .hero h1 b {
     animation:
-      ascend 0.53s var(--curve) 0.33s backwards,
+      ascendVisible 0.5s var(--curve) 0.12s backwards,
       shift 6s ease-in-out alternate infinite;
   }
   .heroBody > .intro:first-child > p {
-    animation: ascend 0.53s var(--curve) 0.58s backwards;
+    animation: ascendVisible 0.5s var(--curve) 0.16s backwards;
   }
   .hero .buttons .btn,
   .hero .social a,
   .hero .intro .contactLink {
-    animation: ascend 0.48s var(--curve) 0.68s backwards;
+    animation: ascendVisible 0.45s var(--curve) 0.2s backwards;
   }
   .hero .buttons .btn:nth-child(2) {
-    animation-delay: 0.78s;
+    animation-delay: 0.25s;
   }
   .hero .social a:first-child {
-    animation-delay: 0.88s;
+    animation-delay: 0.28s;
   }
   .hero .social a:nth-child(2) {
-    animation-delay: 0.97s;
+    animation-delay: 0.32s;
   }
   .hero .intro .contactLink {
-    animation-delay: 1.06s;
+    animation-delay: 0.36s;
   }
   .hero .terminal {
     animation: arriveRight 0.62s var(--curve) 1.14s backwards;

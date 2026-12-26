@@ -177,7 +177,7 @@ export default function Shell() {
         <motion.div className="progress" style={{ scaleX: scrollYProgress }} />
       </header>
       <div className="slideFrame">
-        <AnimatePresence mode="wait" initial={true} custom={slide}>
+        <AnimatePresence mode="wait" initial={false} custom={slide}>
           <motion.main
             key={pathname}
             data-path={pathname}

@@ -6,6 +6,14 @@ export default function About() {
       <Title tag="About me" title="From interfaces to infrastructure" />
       <div className="split">
         <aside>
+          <img
+            className="aboutPortrait"
+            src="/images/prajin-m-software-developer.webp"
+            alt="Prajin M — Software and AI Developer"
+            width={220}
+            height={220}
+            decoding="async"
+          />
           <blockquote>
             “I start with what the user needs to do, then follow the data from
             the interface to the database and back.”

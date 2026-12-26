@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://prajindev.vercel.app/</loc>
     <lastmod>2026-12-17</lastmod>
@@ -8,9 +8,13 @@
   </url>
   <url>
     <loc>https://prajindev.vercel.app/about</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://prajindev.vercel.app/images/prajin-m-software-developer.webp</image:loc>
+      <image:title>Prajin M — Software and AI Developer</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://prajindev.vercel.app/experience</loc>
