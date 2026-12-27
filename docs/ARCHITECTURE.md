@@ -1,39 +1,71 @@
 # System Architecture
 
-This portfolio is a React 19 + TypeScript single-page application (SPA) built with Vite, statically prerendered for 15 public routes at build time, and paired with a Vercel serverless API (`/api/chat`) for the AI assistant.
+This portfolio is a React 19 + TypeScript application built with Vite, statically prerendered for **16** public routes at build time, and paired with a Vercel serverless API (`/api/chat`) for the **Ask Prajin AI** assistant.
 
-## High-Level Architecture
+## Overall System Architecture
 
 ```mermaid
 flowchart LR
-  Visitor["Visitor / Recruiter"] --> Edge["Vercel Edge CDN"]
+  Visitor["Visitor / Browser"] --> Edge["Vercel Edge CDN"]
   Crawler["Search Engine Crawler"] --> Edge
-  Edge -->|"GET / & subpaths"| Prerender["15 Prerendered HTML Routes + Vite Assets"]
-  Edge -->|"POST /api/chat"| Serverless["Vercel Function: api/chat.ts"]
+  Edge -->|"GET / & 15 subpaths"| Prerender["16 Prerendered HTML Routes + Static Assets"]
+  Edge -->|"POST /api/chat"| API["Vercel Serverless: api/chat.ts"]
   Prerender --> App["React 19 + React Router 7 SPA"]
-  App -->|"Lazy-loaded pages"| Pages["Home, About, Experience, Projects, Skills, Education, Lab, Resume, Contact"]
-  App -->|"Local resolution & context"| Dialogue["src/data/dialogue.ts + profile.ts"]
-  App -->|"POST /api/chat"| Serverless
-  Serverless -->|"Fixed-window rate limit"| Redis["Upstash Redis REST"]
-  Serverless -->|"Primary inference"| Groq["Groq Chat Completions API"]
-  Serverless -->|"Provider / key / quota fallback"| Knowledge["src/data/knowledge.ts + dialogue.ts"]
+  App -->|"Portfolio, Project & Article Data"| Data["profile.ts, articles.ts, architecture.ts, dialogue.ts"]
+  App -->|"Interactive Graphs"| Flow["@xyflow/react (Architecture.tsx)"]
+  App -->|"POST /api/chat"| API
+  API -->|"8 req/min/IP HMAC"| Redis["Upstash Redis REST"]
+  API -->|"Primary LLM"| Groq["Groq Chat Completions"]
+  API -->|"Fallback / Policy"| KB["knowledge.ts + dialogue.ts"]
 ```
 
-## Frontend & Routing
+## Frontend Architecture
 
-- **Entry & Router (`src/routes/index.tsx`)**: Uses `createBrowserRouter` on HTTP(S) (and `createHashRouter` when opened via `file:` in portable builds). `Home` and `NotFound` are eagerly imported; secondary routes (`About`, `Skills`, `Education`, `Lab`, `Resume`, `Contact`, `Experience`, `Zenvlo`, `BlueKode`, `Projects`, `CaseStudy`) are code-split via `import.meta.glob` and `React.lazy`.
-- **Layout Shell (`src/layouts/Shell.tsx`)**: Provides the sticky navigation bar, command palette (`Ctrl/Cmd + K`), light/dark theme toggle (`src/hooks/useTheme.ts`), route transition slide animations (`src/hooks/useSlide.ts`), scroll reveal observer (`src/hooks/useReveals.ts`), scroll progress bar, footer, and the floating `Ask Prajin AI` dialog (`src/components/Assistant.tsx`).
-- **Centralized Content (`src/data/profile.ts`)**: Single source of truth for personal details, roles, about sections, internship experience (`Zenvlo CRM`, `BlueKode Academy`), projects (`Zenvlo CRM`, `RepoDecode`, `Nexcript`, `SprintHive`), skills, architecture layers, workflows, and lessons.
-- **Interactive Modules**:
-  - `src/components/Typewriter.tsx`: Rotating developer role animation on the homepage.
-  - `src/components/CardSequence.tsx`: Staggered viewport-triggered project card animations (`framer-motion`).
-  - `src/components/Showcase.tsx`: Project screenshot galleries with fullscreen inspection.
-  - `src/components/Architecture.tsx` & `src/pages/Lab.tsx`: Interactive node diagrams powered by `@xyflow/react` and a portfolio terminal.
-  - `src/components/ResumeReader.tsx`: Lazy-loaded PDF resume viewer powered by `react-pdf` (`pdfjs-dist`).
+- **Routing (`src/routes/index.tsx`)**: Uses `createBrowserRouter` on HTTP(S) and `createHashRouter` on `file:`. `Home` and `NotFound` are eagerly loaded; `About`, `Articles`, `Skills`, `Education`, `Lab`, `Resume`, `Contact`, `Experience`, `Zenvlo`, `BlueKode`, `Projects`, and `CaseStudy` are lazy-loaded via `import.meta.glob("../pages/*.tsx")`.
+- **Shell & State (`src/layouts/Shell.tsx`)**: Manages navigation, `Ctrl/Cmd + K` command palette (`Commands` context), theme persistence (`useTheme.ts`), route slide transitions (`useSlide.ts`, `AnimatePresence initial={false}`), scroll reveals (`useReveals.ts`), SEO tag syncing (`seo.ts`), and `Assistant.tsx`.
+- **Content & Rendering**:
+  - `src/data/profile.ts`: Personal info, roles, internship details (`Zenvlo`, `BlueKode Academy`), projects (`Zenvlo CRM`, `RepoDecode`, `Nexcript`, `SprintHive`), skills, and workflows.
+  - `src/pages/About.tsx`: Displays the `800×800` WebP portrait (`prajin-m-software-developer.webp`) and engineering timeline.
+  - `src/pages/CaseStudy.tsx` & `src/components/Showcase.tsx`: Project details, screenshot galleries, and `ProjectActions`.
+  - `src/components/ResumeReader.tsx`: Lazy-loaded PDF viewer (`react-pdf` + `pdfjs-dist`).
 
-## Serverless & Build Pipeline
+## Interactive Architecture Visualization (`Architecture.tsx` + `src/data/architecture.ts`)
 
-- **Development & Preview (`vite.config.ts`)**: Mounts `createChat(env)` from `api/chat.ts` directly as `/api/chat` middleware on Vite dev and preview servers.
-- **Production (`vercel.json`)**:
-  - `api/chat.ts` runs as a Vercel Serverless Function (`maxDuration: 20`).
-  - Non-API paths are rewritten to `/index.html` when no static prerendered file matches, while all 15 sitemap routes are served as static `dist/<route>/index.html` files generated by `prerender.mjs`.
+- Powered by `@xyflow/react` (`ReactFlow`, `Background`, `MarkerType`) using static, project-specific `maps` (`parts`, `steps`, `edges`) for all 4 projects (`Zenvlo CRM`, `RepoDecode`, `Nexcript`, `SprintHive`).
+- Supports node selection, neighbor highlighting, guided step-by-step playback (`Play`/`Pause`), zoom in/out, fit view, reset, and fullscreen modal expansion (`Expanded`).
+
+## Ask Prajin AI Lifecycle
+
+```mermaid
+sequenceDiagram
+  actor Visitor
+  participant UI as Assistant.tsx
+  participant Local as dialogue.ts
+  participant API as api/chat.ts
+  participant Redis as Upstash Redis
+  participant Groq as Groq API
+
+  Visitor->>UI: Enter question
+  UI->>Local: resolve(question, last 4 anchors)
+  Local-->>UI: Fallback answer + topic/focus
+  UI->>API: POST /api/chat { question, history }
+  API->>API: Validate origin, JSON, length, blocked()
+  alt Blocked / injection / out-of-scope
+    API-->>UI: 200 { source: "policy", answer }
+  else Valid query
+    API->>Redis: INCR + EXPIRE (8 req/min/IP HMAC)
+    API->>Groq: POST /openai/v1/chat/completions (facts + context)
+    alt Provider OK & output passes validation
+      Groq-->>API: Model Markdown
+      API-->>UI: 200 { source: "groq", answer }
+    else Missing key, limit, timeout, or unsafe output
+      API-->>UI: 200/429/503 { source: "portfolio", answer: resolved.answer }
+    end
+  end
+  UI-->>Visitor: Render safe Markdown
+```
+
+## Technical Article Lifecycle
+
+- **Source (`src/data/articles.ts`)**: Stores typed `TechnicalArticle` entries (currently 2 DEV Community articles for Nexcript and RepoDecode) sorted reverse-chronologically by `publishedIso`, with `getArticleForProject(projectSlug)` linking articles to project case studies.
+- **Listing & SEO (`src/pages/Articles.tsx`)**: Renders article cards with cover images (`public/images/articles/*.webp`), metadata, tags, external links, and embedded `CollectionPage` + `TechArticle` JSON-LD. `/articles` is included in `public/sitemap.xml` and prerendered into `dist/articles/index.html`.

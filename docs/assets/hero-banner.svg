@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380" width="1200" height="380" fill="none" role="img" aria-label="Prajin M — Software &amp; AI Developer">
+  <defs>
+    <linearGradient id="bg-grad" x1="0" y1="0" x2="1200" y2="380" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#080D17" />
+      <stop offset="60%" stop-color="#0D1628" />
+      <stop offset="100%" stop-color="#111C33" />
+    </linearGradient>
+    <radialGradient id="glow-blue" cx="78%" cy="32%" r="48%">
+      <stop offset="0%" stop-color="#60A5FA" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#60A5FA" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glow-violet" cx="22%" cy="80%" r="45%">
+      <stop offset="0%" stop-color="#A78BFA" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#A78BFA" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="accent-line" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#22D3EE" />
+      <stop offset="50%" stop-color="#60A5FA" />
+      <stop offset="100%" stop-color="#A78BFA" />
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" stroke="#1E293B" stroke-width="1" stroke-opacity="0.45" />
+    </pattern>
+  </defs>
+
+  <!-- Background & Subtle Architecture Grid -->
+  <rect width="1200" height="380" rx="16" fill="url(#bg-grad)" />
+  <rect width="1200" height="380" rx="16" fill="url(#grid)" />
+  <rect width="1200" height="380" rx="16" fill="url(#glow-blue)" />
+  <rect width="1200" height="380" rx="16" fill="url(#glow-violet)" />
+  <rect x="1" y="1" width="1198" height="378" rx="15" stroke="#1E293B" stroke-width="1.5" />
+
+  <!-- Left Content: Official Geometric P Logo + Identity -->
+  <g transform="translate(72, 68)">
+    <rect width="58" height="58" rx="13" fill="#0B1324" stroke="#1E293B" stroke-width="1.5" />
+    <path
+      fill="#22D3EE"
+      fill-rule="evenodd"
+      d="M15.5 12.7h16.8c7.8 0 13.1 4.7 13.1 11.8s-5.3 11.8-13.1 11.8h-8.6v9.1h-8.2V12.7Zm8.2 6.8v10h8.6c3.8 0 6.2-2 6.2-5s-2.4-5-6.2-5h-8.6Z"
+    />
+    <circle cx="41.2" cy="41.7" r="4" fill="#22D3EE">
+      <animate attributeName="opacity" values="1;0.45;1" dur="3.4s" repeatCount="indefinite" />
+    </circle>
+  </g>
+
+  <text x="150" y="106" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="44" font-weight="750" letter-spacing="-0.8">
+    Prajin M
+  </text>
+  <text x="150" y="142" fill="#60A5FA" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="22" font-weight="600">
+    Software &amp; AI Developer
+  </text>
+
+  <rect x="72" y="176" width="520" height="2" rx="1" fill="url(#accent-line)" opacity="0.7" />
+
+  <text x="72" y="216" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="18" font-weight="500">
+    Full-Stack Engineering  ·  Backend Systems  ·  Applied AI
+  </text>
+  <text x="72" y="252" fill="#94A3B8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="16">
+    Building scalable software, intelligent applications and meaningful digital experiences.
+  </text>
+
+  <!-- Minimal Status Pill -->
+  <g transform="translate(72, 286)">
+    <rect width="236" height="34" rx="17" fill="#0F172A" stroke="#1E293B" stroke-width="1.2" />
+    <circle cx="20" cy="17" r="4" fill="#22D3EE">
+      <animate attributeName="r" values="3.5;5;3.5" dur="2.8s" repeatCount="indefinite" />
+    </circle>
+    <text x="34" y="22" fill="#E2E8F0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">
+      prajindev.vercel.app
+    </text>
+  </g>
+
+  <!-- Right Side: Minimal Connected Architecture / Data Flow Graphic -->
+  <g transform="translate(730, 62)">
+    <rect x="0" y="0" width="398" height="256" rx="14" fill="#0B1324" fill-opacity="0.88" stroke="#1E293B" stroke-width="1.5" />
+
+    <!-- Connection Lines -->
+    <path d="M84 68 H198 V128 H314" stroke="#334155" stroke-width="2" />
+    <path d="M84 188 H198 V128" stroke="#334155" stroke-width="2" />
+    <path d="M198 128 V188 H314" stroke="#334155" stroke-width="2" />
+
+    <!-- Animated Data Flow Pulses -->
+    <circle r="3.5" fill="#22D3EE">
+      <animateMotion dur="4s" repeatCount="indefinite" path="M84 68 H198 V128 H314" />
+    </circle>
+    <circle r="3.5" fill="#A78BFA">
+      <animateMotion dur="4.6s" repeatCount="indefinite" path="M84 188 H198 V128 H314" />
+    </circle>
+    <circle r="3" fill="#60A5FA">
+      <animateMotion dur="3.8s" repeatCount="indefinite" path="M198 128 V188 H314" />
+    </circle>
+
+    <!-- Nodes -->
+    <g transform="translate(26, 44)">
+      <rect width="116" height="48" rx="10" fill="#0F172A" stroke="#60A5FA" stroke-opacity="0.55" stroke-width="1.2" />
+      <text x="58" y="29" text-anchor="middle" fill="#E2E8F0" font-family="ui-monospace, monospace" font-size="12.5">React + Vite</text>
+    </g>
+    <g transform="translate(26, 164)">
+      <rect width="116" height="48" rx="10" fill="#0F172A" stroke="#22D3EE" stroke-opacity="0.55" stroke-width="1.2" />
+      <text x="58" y="29" text-anchor="middle" fill="#E2E8F0" font-family="ui-monospace, monospace" font-size="12.5">Prerender</text>
+    </g>
+    <g transform="translate(141, 104)">
+      <rect width="116" height="48" rx="10" fill="#0F172A" stroke="#A78BFA" stroke-opacity="0.65" stroke-width="1.2" />
+      <text x="58" y="29" text-anchor="middle" fill="#F8FAFC" font-family="ui-monospace, monospace" font-size="12.5">/api/chat</text>
+    </g>
+    <g transform="translate(256, 104)">
+      <rect width="116" height="48" rx="10" fill="#0F172A" stroke="#60A5FA" stroke-opacity="0.55" stroke-width="1.2" />
+      <text x="58" y="29" text-anchor="middle" fill="#E2E8F0" font-family="ui-monospace, monospace" font-size="12.5">Groq LLM</text>
+    </g>
+    <g transform="translate(256, 164)">
+      <rect width="116" height="48" rx="10" fill="#0F172A" stroke="#22D3EE" stroke-opacity="0.55" stroke-width="1.2" />
+      <text x="58" y="29" text-anchor="middle" fill="#E2E8F0" font-family="ui-monospace, monospace" font-size="12.5">Upstash Redis</text>
+    </g>
+  </g>
+</svg>
