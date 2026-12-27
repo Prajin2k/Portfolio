@@ -39,11 +39,11 @@ const strengths =
 const aiStrengths =
   "Prajin is well-suited for AI engineering and full-stack AI roles. At " +
   jobs[0].title +
-  ", he contributed to an AI assistant that respects tenant boundaries and record-level permissions. His projects include **" +
+  ", he contributed to a Groq-powered CRM assistant that respects tenant boundaries and record-level permissions. His projects include **" +
   names[1] +
-  "** (LangChain retrieval over codebases) and **" +
+  "** (Node.js RAG pipeline with Gemini embeddings and Groq) and **" +
   names[2] +
-  "** (PDF extraction, OCR and Groq-powered document chat and quizzes).";
+  "** (PDF.js extraction, Tesseract OCR and Groq-powered document chat and quizzes).";
 const goals = about
   .slice(2)
   .map((a) => a[1])
@@ -223,11 +223,11 @@ function turn(raw: string, prev: Turn): Turn {
     )
   )
     return result(bio, "bio");
-  if (/\brag\b|retrieval augmented|langchain/.test(q) && !named.length)
+  if (/\brag\b|retrieval augmented|gemini embeddings/.test(q) && !named.length)
     return result(
-      "**RepoDecode** is the clearest example of retrieval-augmented generation (RAG). " +
+      "**RepoDecode** implements semantic retrieval-augmented generation (RAG) using Gemini embeddings and Groq. " +
         projects[1].challenge +
-        " The retrieved code supplies context for the model’s answer. Nexcript also retrieves document text for chat.",
+        " Nexcript uses PDF.js extraction and Tesseract OCR for contextual document chat (not vector RAG).",
       "project",
       [1],
     );
@@ -486,11 +486,11 @@ function turn(raw: string, prev: Turn): Turn {
   const categories = [
     /languages|coding language/,
     /frontend|\breact\b|css|html/,
-    /backend|nestjs|node js|express|apis/,
-    /database|data store|mongodb|postgres|redis/,
-    /\b(ai|llm|groq|ml)\b|artificial intelligence|machine learning/,
-    /testing|playwright|jest|qa tools/,
-    /development tools|dev tools|postman|^tools$/,
+    /backend|nestjs|node js|express|apis|socket|sse/,
+    /database|data store|mongodb|postgres|redis|typeorm/,
+    /\b(ai|llm|groq|ml|rag|ocr)\b|artificial intelligence|machine learning|embeddings/,
+    /testing|playwright|jest|qa tools|engineering|development tools|dev tools|github actions|rbac|multi tenant|^tools$/,
+    /exposure|langchain|make ?com/,
   ];
   const selected = categories
     .map((r, i) => (r.test(q) ? i : -1))
@@ -499,7 +499,7 @@ function turn(raw: string, prev: Turn): Turn {
     /projects|portfolio work|what .*(built|developed|done|created|made)|applications|showcase/.test(
       q,
     );
-  if (/\b(java|python|javascript|typescript|sql)\b/.test(q)) selected.push(0);
+  if (/\b(java|javascript|typescript|sql)\b/.test(q)) selected.push(0);
   if (/framework/.test(q)) selected.push(1, 2);
   if (!list && selected.length) {
     const lines = [formatSkills(selected)];
@@ -513,8 +513,13 @@ function turn(raw: string, prev: Turn): Turn {
     if (selected.includes(4) && /experience|project|work|built/.test(q))
       lines.push(summary([1, 2]));
     add("skills", lines.join("\n\n"));
+  } else if (/\bpython\b/.test(q) && !/certif/.test(q)) {
+    add(
+      "certificates",
+      "Prajin completed the NPTEL course **The Joy of Computing using Python**, alongside **Fundamentals of Generative AI and Large Language Models: Theory and Practice**.",
+    );
   } else if (
-    /skills|skillset|abilities|capabilit|knowledge|competenc|proficienc|tech(nical|nologies)?|stack|programming|fullstack|coding|\b(java|python|sql|javascript|typescript|mern)\b/.test(
+    /skills|skillset|abilities|capabilit|knowledge|competenc|proficienc|tech(nical|nologies)?|stack|programming|fullstack|coding|\b(java|sql|javascript|typescript|mern)\b/.test(
       q,
     ) ||
     /\bwhat (?:does|do) (?:he|prajin|you) know\b/.test(q) ||

@@ -41,9 +41,9 @@ const pages: Record<string, Omit<PageMeta, "canonical">> = {
       "Explore software, full-stack and AI developer projects by Prajin M, including RepoDecode AI Codebase Assistant, Nexcript AI Research Assistant, Zenvlo CRM and Sprint Hive.",
   },
   "/projects/ai-codebase-assistant": {
-    title: "RepoDecode — AI Codebase Assistant | Prajin M",
+    title: "RepoDecode — AI Codebase Intelligence | Prajin M",
     description:
-      "RepoDecode by Prajin M: explore repositories as interactive React Flow dependency graphs and ask code-aware questions powered by LangChain, Node.js and MongoDB.",
+      "RepoDecode by Prajin M: Node.js RAG pipeline with Gemini vector embeddings, Groq LLM chat with SSE streaming, Monaco Editor and React Flow visualization.",
   },
   "/projects/ai-research-assistant": {
     title: "Nexcript — AI Research Assistant | Prajin M",
@@ -68,7 +68,7 @@ const pages: Record<string, Omit<PageMeta, "canonical">> = {
   "/skills": {
     title: "Technical Skills | Prajin M — Software & AI Developer",
     description:
-      "Technical skills of Prajin M across Java, Python, TypeScript, React, Node.js, NestJS, PostgreSQL, MongoDB, Redis, LangChain, Groq API, Jest and Playwright.",
+      "Technical skills of Prajin M across JavaScript, TypeScript, Java, React, Node.js, NestJS, PostgreSQL, MongoDB, Redis, TypeORM, Groq API, Gemini Embeddings, Jest and Playwright.",
   },
   "/education": {
     title: "Education | Prajin M — GCT Coimbatore",

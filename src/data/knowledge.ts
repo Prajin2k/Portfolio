@@ -1,5 +1,7 @@
 import {
   about,
+  summary,
+  certifications,
   jobs,
   projects,
   skills,
@@ -8,6 +10,7 @@ import {
   github,
   email,
   linkedin,
+  zenvloUrl,
 } from "./profile.js";
 export const contact =
   "[Email](mailto:" +
@@ -37,7 +40,7 @@ export const availability =
   linkedin +
   ")";
 export const certificates =
-  "No verified certification list is available in this portfolio.";
+  "Prajin has completed two NPTEL courses: Fundamentals of Generative AI and Large Language Models: Theory and Practice, and The Joy of Computing using Python.";
 export const refusal =
   "I can only discuss Prajin’s public portfolio. Try asking about his skills, projects, internships or education.";
 export const introduction =
@@ -58,9 +61,10 @@ export function technologyList(stack: string) {
 }
 const headings: Record<string, string> = {
   Languages: "Programming Languages",
-  Data: "Databases and Caching",
-  AI: "Artificial Intelligence",
-  Tools: "Development Tools",
+  Databases: "Databases and ORM",
+  AI: "AI and LLM Integration",
+  Engineering: "Engineering and Tools",
+  Exposure: "Additional Exposure",
 };
 export function formatSkills(indices: number[]) {
   const selected = skills.filter((_, i) => indices.includes(i));
@@ -68,13 +72,6 @@ export function formatSkills(indices: number[]) {
     label: headings[label] ?? label,
     stack,
   }));
-  const tools = groups.find((g) => g.label === "Development Tools");
-  const testing = groups.find((g) => g.label === "Testing");
-  if (tools && testing) {
-    testing.label = "Testing and Development Tools";
-    testing.stack += " " + tools.stack;
-    groups.splice(groups.indexOf(tools), 1);
-  }
   return groups
     .map(
       ({ label, stack }) => "**" + label + ":** " + technologyList(stack) + ".",
@@ -120,9 +117,11 @@ export const products = projects.map(
 );
 export const facts = {
   introduction,
+  summary,
   about,
   education,
   certificates,
+  certifications,
   availability,
   skills: skillList,
   experience,
@@ -139,6 +138,7 @@ export const facts = {
 export const safeLinks = new Set([
   github,
   linkedin,
+  zenvloUrl,
   "mailto:" + email,
   ...projects.flatMap((p) => [p.url, p.demo]).filter(Boolean),
 ]);

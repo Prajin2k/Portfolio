@@ -1,7 +1,7 @@
 import { motion, animate, useInView, useReducedMotion } from "framer-motion";
 import { useRef, useEffect, useState } from "react";
 import { GraduationCap } from "lucide-react";
-import { school, degree } from "../data/profile";
+import { school, degree, certifications } from "../data/profile";
 import { Title, Next } from "../components/Common";
 function Grade() {
   const ref = useRef(null),
@@ -40,6 +40,15 @@ export default function Education() {
             useful context for language models.
           </p>
           <Next to="/lab">Try the developer lab</Next>
+        </article>
+        <article>
+          <h2>Certifications</h2>
+          <ul>
+            {certifications.map((cert) => (
+              <li key={cert}>{cert}</li>
+            ))}
+          </ul>
+          <Next to="/skills">Explore technical skills</Next>
         </article>
         <article>
           <h2>Learning through development</h2>

@@ -12,7 +12,7 @@ export default function Projects() {
     p.set(key, v);
     set(p, { replace: true });
   }
-  const ids = [1, 2, 0, 3].filter((i) => {
+  const ids = [1, 3, 2, 0].filter((i) => {
     const p = projects[i];
     return (
       (tag === "All Projects" || p.tags.includes(tag)) &&

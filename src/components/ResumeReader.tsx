@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Document, Page, pdfjs } from "react-pdf";
 import "react-pdf/dist/Page/TextLayer.css";
+import "react-pdf/dist/Page/AnnotationLayer.css";
 import worker from "pdfjs-dist/build/pdf.worker.min.mjs?url";
 import {
   FileText,
@@ -158,7 +159,16 @@ function Viewer({
                 Math.max(1, 3200 / size),
                 Math.max(2, devicePixelRatio),
               )}
-              renderAnnotationLayer={false}
+              onRenderAnnotationLayerSuccess={() => {
+                frame.current
+                  ?.querySelectorAll<HTMLAnchorElement>(
+                    ".annotationLayer a[href]",
+                  )
+                  .forEach((a) => {
+                    if (!a.textContent?.trim() && !a.getAttribute("aria-label"))
+                      a.setAttribute("aria-label", a.title || a.href);
+                  });
+              }}
               onLoadError={() => fail(true)}
               onRenderError={() => fail(true)}
               loading={<LoadingSheet />}

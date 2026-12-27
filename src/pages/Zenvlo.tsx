@@ -53,8 +53,16 @@ export default function Zenvlo() {
         </article>
       </div>
       <div className="buttons">
+        <a
+          className="btn"
+          href={j.url}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Zenvlo Website ↗
+        </a>
         <Next to="/skills?skill=NestJS">Backend skills</Next>
-        <Next to={projectRoute(3)}>Sprint Hive</Next>
+        <Next to={projectRoute(3)}>SprintHive</Next>
         <Next to="/experience/bluekode">BlueKode</Next>
       </div>
     </>

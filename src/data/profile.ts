@@ -12,7 +12,14 @@ import {
 } from "lucide-react";
 export const email = "prajin2k@gmail.com",
   github = "https://github.com/Prajin2k",
-  linkedin = "https://www.linkedin.com/in/prajin2k/";
+  linkedin = "https://www.linkedin.com/in/prajin2k/",
+  zenvloUrl = "https://zenvlo.com/";
+export const summary =
+  "B.E. Computer Science and Engineering student with enterprise CRM and SaaS internship experience, building secure full-stack applications, REST APIs and AI-powered features using React, TypeScript, NestJS, PostgreSQL and LLMs.";
+export const certifications = [
+  "NPTEL: Fundamentals of Generative AI and Large Language Models: Theory and Practice",
+  "NPTEL: The Joy of Computing using Python",
+] as const;
 export const nav = [
   "Home",
   "About",
@@ -56,25 +63,25 @@ export const jobs = [
     role: "Software Developer Intern",
     time: "November 2026 – Present",
     place: "Remote",
+    url: zenvloUrl,
     points: [
-      "Connected React and TypeScript views to NestJS REST APIs, PostgreSQL migrations and Redis-backed services.",
-      "Contributed to the CRM assistant, support tickets, Kanban tasks, milestones, PDF quotes, reports and sales forecasting.",
-      "Added notes, advanced filters and keyboard shortcuts. Fixed validation bugs and tested access rules and workflows with Jest and Playwright.",
+      "Develop React and TypeScript interfaces and NestJS REST APIs for enterprise CRM workflows, integrating TypeORM entities, PostgreSQL migrations, Redis-backed services and backend business logic across customer and sales modules.",
+      "Implemented nine feature areas including project management, support tickets, customer quotes, notes, advanced filters, sales forecasting, reporting, keyboard shortcuts and a Groq-powered assistant for customer insights.",
+      "Strengthen role-based access, tenant isolation, validation, duplicate prevention and error handling; verify integrations with Jest and browser workflows with Playwright, troubleshoot builds and collaborate through Git branches.",
     ],
     stack:
-      "React TypeScript NestJS PostgreSQL TypeORM Redis Tailwind Jest Playwright Git",
+      "React TypeScript NestJS PostgreSQL TypeORM Redis Tailwind-CSS REST-APIs RBAC Multi-Tenant-Architecture Groq-API Jest Playwright Git",
   },
   {
     title: "BlueKode Academy",
     role: "Web Development Intern",
-    time: "Apr – May 2026",
-    place: "Coimbatore",
+    time: "April 2026 – May 2026",
+    place: "Coimbatore, Tamil Nadu",
     points: [
-      "Built Nexcript, a responsive AI research assistant, during full-stack development and generative AI training.",
-      "Connected React to Express REST APIs and MongoDB, using JWT authentication to keep document histories tied to each user.",
-      "Combined PDF extraction and OCR with document retrieval for summaries, quizzes and contextual chat. Tested asynchronous processing and handled API errors.",
+      "Developed a MERN AI research assistant with React interfaces, Express REST APIs, MongoDB models and JWT authentication; integrated document text extraction, AI summaries, contextual chat and quiz generation.",
+      "Worked on asynchronous backend processing, API integration, database optimization, error handling and deployment preparation; debugged full-stack workflows, tested features and collaborated using Git.",
     ],
-    stack: "React Node.js Express.js MongoDB JWT OCR Groq Git",
+    stack: "React Node.js Express.js MongoDB JWT PDF.js Tesseract-OCR Groq-API Git",
   },
 ];
 export const projects = [
@@ -104,16 +111,17 @@ export const projects = [
     stack: "React TypeScript NestJS PostgreSQL Redis TypeORM",
   },
   {
-    title: "RepoDecode — AI Codebase Assistant",
+    title: "RepoDecode — AI Codebase Intelligence",
     slug: "ai-codebase-assistant",
     logo: "/logos/repodecode.svg",
     logoAlt: "RepoDecode logo",
     demo: "https://repodecode.vercel.app",
     features: [
-      "Repository ingestion",
-      "Dependency maps",
-      "Interactive workflows",
-      "Code-aware chat",
+      "Git repository ingestion",
+      "Gemini vector embeddings & RAG",
+      "SSE streaming & citations",
+      "Monaco Editor & React Flow",
+      "JWT auth & 46 backend tests",
     ],
     icon: Workflow,
     kind: "AI developer tools",
@@ -121,12 +129,12 @@ export const projects = [
     problem:
       "Reading a directory tree alone makes it hard to follow a request across an unfamiliar repository.",
     solution:
-      "Explore a repository as an interactive workflow and ask questions about the code behind it.",
-    work: "I built GitHub, ZIP, and folder repository ingestion, dependency mapping, React Flow diagrams, and semantic RAG chat.",
-    path: "React Flow → Node.js / Express → MongoDB Atlas + Gemini Embeddings → Groq LLM",
+      "Built a Node.js RAG pipeline for Git repository ingestion, Gemini embeddings, semantic retrieval and repository-aware AI chat with SSE streaming, source citations, Monaco code viewing and React Flow visualization.",
+    work: "Reduced initial JavaScript from 204.46 KB to 36 KB (82.4%) and measured LCP from 5.77 s to 1.05 s in historical benchmarks; validated backend behavior with 46 automated tests and GitHub Actions CI.",
+    path: "React Flow + Monaco → Node.js / Express → MongoDB + Gemini Embeddings → Groq LLM (SSE)",
     challenge:
-      "A whole repository can exceed the model context window. Semantic RAG retrieval brings relevant code into each question.",
-    stack: "React Node.js Express.js MongoDB React-Flow Gemini Groq",
+      "A whole repository can exceed the model context window. Semantic RAG retrieval with Gemini embeddings and JWT repository ownership brings relevant code into each question.",
+    stack: "React.js Node.js Express.js MongoDB Gemini-Embeddings Groq-API RAG React-Flow Monaco-Editor SSE JWT GitHub-Actions",
     url: github + "/RepoDecode",
   },
   {
@@ -137,40 +145,39 @@ export const projects = [
     demo: "https://nexcript.vercel.app",
     url: github + "/Nexcript",
     features: [
-      "Document uploads",
-      "OCR",
-      "Summaries",
-      "Practice quizzes",
-      "Flashcards",
-      "Document chat",
+      "PDF.js extraction & Tesseract OCR",
+      "MongoDB GridFS storage",
+      "Groq summaries, chat & quizzes",
+      "Readiness probes & DB retries",
+      "47 backend & 8 Playwright tests",
     ],
     icon: BookOpen,
     kind: "Full-stack AI application",
     tags: ["Artificial Intelligence", "Full-Stack", "Backend"],
     problem:
-      "Students need a way to revisit key concepts across long documents and scanned pages.",
+      "Students need a way to revisit key concepts across long documents and scanned pages without brittle database or UI bottlenecks.",
     solution:
-      "Turn uploaded documents into summaries, flashcards, practice quizzes and searchable conversations.",
-    work: "I built magic-byte validated GridFS uploads, PDF.js extraction, Tesseract OCR, flashcards, MCQ quizzes, and document chat.",
-    path: "React → Node.js / Express 5 → GridFS + PDF.js / OCR → Groq LLM",
+      "Built document upload, PDF.js extraction and Tesseract OCR with contextual AI chat, summaries and quizzes using Groq; improved backend resilience with rate-limit-exempt health probes, readiness checks and bounded database retries.",
+    work: "Reduced measured desktop login interaction latency from 256 ms to 16 ms (93.8%) in documented Chromium benchmarks by removing costly blur effects and nonessential animations; isolated React form state and validated changes with 47 backend and 8 Playwright browser tests.",
+    path: "React → Node.js / Express → GridFS + PDF.js / Tesseract OCR → Groq LLM",
     challenge:
-      "Scanned pages can return empty text. OCR provides text for retrieval when direct extraction falls short.",
-    stack: "React Node.js Express.js MongoDB GridFS Groq OCR JWT",
+      "Scanned pages can return empty text and database cold starts can fail requests. Tesseract OCR provides fallback text extraction while readiness checks and bounded retries stabilize backend responses.",
+    stack: "React.js Node.js Express.js MongoDB GridFS Groq-API PDF.js Tesseract-OCR JWT Playwright",
   },
   {
-    title: "SprintHive",
+    title: "SprintHive — Agile Project Management SaaS",
     slug: "sprint-hive",
     logo: "/logos/sprinthive.svg",
     logoAlt: "SprintHive logo",
     demo: "https://sprinthive.vercel.app",
     url: github + "/SprintHive",
     features: [
-      "Multi-org workspaces",
-      "Sprint planning & Kanban",
-      "Bug tracking & labels",
-      "Real-time Socket.io",
-      "Role-based access",
-      "Analytics & PDF reports",
+      "Sprint planning & Kanban boards",
+      "Backlog & issue tracking",
+      "Real-time Socket.IO sync",
+      "Five-role RBAC & membership",
+      "Private signed attachment URLs",
+      "23 backend & 9 frontend tests",
     ],
     icon: PanelsTopLeft,
     kind: "Project management",
@@ -178,34 +185,42 @@ export const projects = [
     problem:
       "Teams working across projects can lose track of why issues changed, who has access, or which sprint owns them.",
     solution:
-      "Plan. Collaborate. Deliver. Organize backlogs, sprints, bugs, and real-time Kanban boards in a multi-tenant workspace.",
-    work: "I engineered the Express REST APIs, MongoDB schemas, 5-role RBAC, Socket.io real-time sync, Brevo HTTPS email, and private Cloudinary attachments.",
-    path: "React + Redux → Express / Socket.io → MongoDB + Cloudinary",
+      "Developed sprint planning, backlog management, issue tracking and Kanban boards with real-time Socket.IO collaboration, REST APIs and MongoDB schemas for multi-project management.",
+    work: "Implemented five-role access control, project membership checks, private signed attachment URLs and socket room authorization; validated security and application workflows with 23 backend and 9 frontend tests.",
+    path: "React → Express / Socket.IO → MongoDB + Private Signed Attachments",
     challenge:
-      "Multi-tenant workspaces require strict isolation. Short-lived JWTs, refresh rotation, IDOR guards, Socket.io room checks, and expiring signed URLs protect every resource.",
-    stack: "React Redux Node.js Express.js MongoDB Socket.io Cloudinary JWT",
+      "Multi-tenant workspaces require strict isolation. Five-role RBAC, project membership authorization, socket room checks and private signed attachment URLs protect every resource.",
+    stack: "React.js Node.js Express.js MongoDB Socket.IO JWT RBAC Multi-Tenant-Architecture",
   },
 ];
 export const skills = [
-  ["Languages", CodeXml, "Java Python JavaScript TypeScript SQL C"],
+  ["Languages", CodeXml, "JavaScript TypeScript Java C SQL"],
   [
     "Frontend",
     Monitor,
-    "React.js HTML5 CSS3 Bootstrap Tailwind-CSS Vite React-Router",
+    "React.js HTML5 CSS3 Bootstrap Tailwind-CSS Vite",
   ],
   [
     "Backend",
     Server,
-    "Node.js Express.js NestJS REST-APIs JWT-Authentication TypeORM",
+    "Node.js Express.js NestJS REST-APIs JWT Socket.IO SSE",
   ],
-  ["Data", Database, "MongoDB PostgreSQL Redis"],
+  ["Databases", Database, "PostgreSQL MongoDB Redis TypeORM"],
   [
     "AI",
     BrainCircuit,
-    "LLM-API-integration Generative-AI RAG-fundamentals Prompt-engineering OCR Groq-API LangChain",
+    "Generative-AI RAG Groq-API Gemini-Embeddings Prompt-Engineering PDF.js Tesseract-OCR",
   ],
-  ["Testing", Wrench, "Jest Playwright"],
-  ["Tools", Wrench, "Git GitHub VS-Code Postman npm"],
+  [
+    "Engineering",
+    Wrench,
+    "RBAC Multi-Tenant-Architecture Jest Playwright Git GitHub-Actions VS-Code Cursor",
+  ],
+  [
+    "Exposure",
+    Wrench,
+    "LangChain-(group-project) Make.com-(basic)",
+  ],
 ] as const;
 export const layers = {
   React: "Collect input, show loading states and render the result.",

@@ -110,7 +110,10 @@ export default function CaseStudy() {
           <Next to={jobRoute(i)}>Internship details</Next>
         )}
         <Next
-          to={"/skills?skill=" + ["NestJS", "LangChain", "OCR", "MongoDB"][i]}
+          to={
+            "/skills?skill=" +
+            ["NestJS", "Gemini-Embeddings", "Tesseract-OCR", "MongoDB"][i]
+          }
         >
           Related skills
         </Next>
