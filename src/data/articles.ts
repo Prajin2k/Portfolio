@@ -16,6 +16,24 @@ export interface TechnicalArticle {
 
 const rawArticles: readonly TechnicalArticle[] = [
   {
+    slug: "how-i-built-sprinthive-multi-tenant-agile-saas-rbac-socketio",
+    title:
+      "How I Built SprintHive: A Multi-Tenant Agile SaaS with RBAC, Socket.IO and Secure Authentication",
+    author: "Prajin M",
+    platform: "DEV Community",
+    publishedDate: "December 27, 2026",
+    publishedIso: "2026-12-27",
+    readingTimeMinutes: 10,
+    url: "https://dev.to/prajin2k/how-i-built-sprinthive-a-multi-tenant-agile-saas-with-rbac-socketio-and-secure-authentication-48dm",
+    description:
+      "A technical deep dive into building a multi-tenant Agile project management platform, covering role-based access control, refresh-token rotation, concurrent request handling, Socket.IO, secure cloud storage and frontend performance optimization.",
+    tags: ["React", "Node.js", "Socket.IO", "RBAC", "Security"],
+    coverImage: "/images/articles/sprinthive-cover.webp",
+    coverImageAlt:
+      "Cover image for How I Built SprintHive: A Multi-Tenant Agile SaaS with RBAC, Socket.IO and Secure Authentication",
+    projectSlug: "sprint-hive",
+  },
+  {
     slug: "how-i-built-nexcript-mern-ocr-llms",
     title:
       "How I Built Nexcript: An AI-Powered Research Assistant with MERN, OCR and LLMs",
